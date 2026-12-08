@@ -1,0 +1,99 @@
+{
+  "checkpoint": "outputs/checkpoints/model_epoch_317.pth",
+  "expert_contact_exemptions": [
+    [
+      "drain_y_-1",
+      "robot0_link7_collision"
+    ],
+    [
+      "robot0_link6_collision",
+      "fixed_mount0_pedestal_col"
+    ]
+  ],
+  "success_criterion": "bin_success AND no contacts beyond the expert contact exemptions",
+  "same_initial_bottle_positions_as_epoch200": true,
+  "episodes": [
+    {
+      "seed": 113,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": []
+    },
+    {
+      "seed": 114,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": []
+    },
+    {
+      "seed": 115,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": []
+    },
+    {
+      "seed": 116,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": []
+    },
+    {
+      "seed": 117,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": []
+    },
+    {
+      "seed": 118,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": []
+    },
+    {
+      "seed": 119,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": []
+    },
+    {
+      "seed": 120,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": []
+    },
+    {
+      "seed": 121,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": []
+    },
+    {
+      "seed": 122,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": []
+    }
+  ],
+  "epoch200": {
+    "fixture_loaded": 10,
+    "opened": 10,
+    "bin_success": 9,
+    "process_success": 9,
+    "collision_free": 0,
+    "success": 0,
+    "liquid_recovery_success": 10,
+    "expert_exempt_collision_free": 10,
+    "expert_exempt_success": 9
+  },
+  "epoch317": {
+    "fixture_loaded": 10,
+    "opened": 10,
+    "bin_success": 10,
+    "process_success": 10,
+    "collision_free": 0,
+    "success": 0,
+    "liquid_recovery_success": 10,
+    "expert_exempt_collision_free": 10,
+    "expert_exempt_success": 10
+  }
+}

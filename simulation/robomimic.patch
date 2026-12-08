@@ -1,0 +1,675 @@
+diff --git a/robomimic/algo/algo.py b/robomimic/algo/algo.py
+index ca4f1eb..2a2e8c0 100644
+--- a/robomimic/algo/algo.py
++++ b/robomimic/algo/algo.py
+@@ -536,17 +536,18 @@ class RolloutPolicy(object):
+             ob = TensorUtils.to_batch(ob)
+         ob = TensorUtils.to_device(ob, self.policy.device)
+         ob = TensorUtils.to_float(ob)
++        # Saved image statistics use CHW float images. Match training order:
++        # uint8 -> [0,1] / channel swap, then observation normalization.
++        if postprocess_visual_obs:
++            for k in ob:
++                if ObsUtils.key_is_obs_modality(key=k, obs_modality="rgb") or ObsUtils.key_is_obs_modality(key=k, obs_modality="depth"):
++                    ob[k] = ObsUtils.process_obs(obs=ob[k], obs_key=k)
+         if self.obs_normalization_stats is not None:
+             # ensure obs_normalization_stats are torch Tensors on proper device
+             obs_normalization_stats = TensorUtils.to_float(TensorUtils.to_device(TensorUtils.to_tensor(self.obs_normalization_stats), self.policy.device))
+             # limit normalization to obs keys being used, in case environment includes extra keys
+             ob = { k : ob[k] for k in self.policy.global_config.all_obs_keys }
+             ob = ObsUtils.normalize_dict(ob, normalization_stats=obs_normalization_stats)
+-        # postprocess visual observations
+-        if postprocess_visual_obs:
+-            for k in ob:
+-                if ObsUtils.key_is_obs_modality(key=k, obs_modality="rgb") or ObsUtils.key_is_obs_modality(key=k, obs_modality="depth"):
+-                    ob[k] = ObsUtils.process_obs(obs=ob[k], obs_key=k)
+         return ob
+ 
+     def __repr__(self):
+diff --git a/robomimic/algo/diffusion_policy.py b/robomimic/algo/diffusion_policy.py
+index 5cb2a55..1cc5b1c 100644
+--- a/robomimic/algo/diffusion_policy.py
++++ b/robomimic/algo/diffusion_policy.py
+@@ -73,7 +73,11 @@ class DiffusionPolicyUNet(PolicyAlgo):
+         # create network object
+         noise_pred_net = DPNets.ConditionalUnet1D(
+             input_dim=self.ac_dim,
+-            global_cond_dim=obs_dim*self.algo_config.horizon.observation_horizon
++            global_cond_dim=obs_dim*self.algo_config.horizon.observation_horizon,
++            diffusion_step_embed_dim=self.algo_config.unet.diffusion_step_embed_dim,
++            down_dims=self.algo_config.unet.down_dims,
++            kernel_size=self.algo_config.unet.kernel_size,
++            n_groups=self.algo_config.unet.n_groups,
+         )
+ 
+         # the final arch has 2 parts
+@@ -145,13 +149,15 @@ class DiffusionPolicyUNet(PolicyAlgo):
+         # check if actions are normalized to [-1,1]
+         if not self.action_check_done:
+             actions = input_batch["actions"]
+-            in_range = (-1 <= actions) & (actions <= 1)
++            in_range = (-1 - 1e-6 <= actions) & (actions <= 1 + 1e-6)
+             all_in_range = torch.all(in_range).item()
+             if not all_in_range:
+                 raise ValueError("'actions' must be in range [-1,1] for Diffusion Policy! Check if hdf5_normalize_action is enabled.")
+             self.action_check_done = True
+         
+-        return TensorUtils.to_device(TensorUtils.to_float(input_batch), self.device)
++        # Keep RGB as uint8 during the host-to-device copy. Converting on CPU
++        # quadruples image traffic and prevents using the loader's pinned buffer.
++        return TensorUtils.to_float(TensorUtils.to_device(input_batch, self.device, non_blocking=True))
+         
+     def train_on_batch(self, batch, epoch, validate=False):
+         """
+@@ -385,6 +391,7 @@ class DiffusionPolicyUNet(PolicyAlgo):
+             "optimizers": { k : self.optimizers[k].state_dict() for k in self.optimizers },
+             "lr_schedulers": { k : self.lr_schedulers[k].state_dict() if self.lr_schedulers[k] is not None else None for k in self.lr_schedulers },
+             "ema": self.ema.averaged_model.state_dict() if self.ema is not None else None,
++            "ema_optimization_step": self.ema.optimization_step if self.ema is not None else None,
+         }
+ 
+     def deserialize(self, model_dict, load_optimizers=False):
+@@ -414,6 +421,16 @@ class DiffusionPolicyUNet(PolicyAlgo):
+             for k in model_dict["lr_schedulers"]:
+                 if model_dict["lr_schedulers"][k] is not None:
+                     self.lr_schedulers[k].load_state_dict(model_dict["lr_schedulers"][k])
++            if self.ema is not None:
++                # Older checkpoints saved EMA weights but not its decay counter.
++                # Recover it from Adam's step to avoid restarting EMA warmup.
++                ema_step = model_dict.get("ema_optimization_step")
++                if ema_step is None:
++                    ema_step = max(
++                        (int(state.get("step", 0))
++                         for optimizer in model_dict["optimizers"].values()
++                         for state in optimizer["state"].values()), default=0)
++                self.ema.optimization_step = int(ema_step)
+ 
+ 
+ def replace_submodules(
+diff --git a/robomimic/config/base_config.py b/robomimic/config/base_config.py
+index 2cbb343..2880542 100644
+--- a/robomimic/config/base_config.py
++++ b/robomimic/config/base_config.py
+@@ -94,6 +94,8 @@ class BaseConfig(Config):
+         self.experiment.save.every_n_epochs = 50                    # save model every n epochs (set to None to disable)
+         self.experiment.save.epochs = []                            # save model on these specific epochs
+         self.experiment.save.on_best_validation = False             # save models that achieve best validation score
++        self.experiment.save.keep_best_validation = None            # optional best-loss retention, preserving periodic files
++        self.experiment.save.weights_only = False                   # full resume state is always kept in last.pth
+         self.experiment.save.on_best_rollout_return = False         # save models that achieve best rollout return
+         self.experiment.save.on_best_rollout_success_rate = True    # save models that achieve best success rate
+ 
+@@ -179,6 +181,7 @@ class BaseConfig(Config):
+         # of each observation in each dimension, computed across the training set. See SequenceDataset.normalize_obs
+         # in utils/dataset.py for more information.
+         self.train.hdf5_normalize_obs = False
++        self.train.obs_normalization_mode = "gaussian"
+ 
+         # if provided, use the list of demo keys under the hdf5 group "mask/@hdf5_filter_key" for training, instead 
+         # of the full dataset. This provides a convenient way to train on only a subset of the trajectories in a dataset.
+@@ -192,6 +195,7 @@ class BaseConfig(Config):
+         # and whether to pad the beginning / end of the sequence at boundaries of trajectory in dataset
+         self.train.seq_length = 1
+         self.train.pad_seq_length = True
++        self.train.pad_seq_length_steps = None  # optional maximum right padding in reference samplers
+         self.train.frame_stack = 1
+         self.train.pad_frame_stack = True
+ 
+@@ -233,6 +237,10 @@ class BaseConfig(Config):
+         ## learning config ##
+         self.train.cuda = True          # use GPU or not
+         self.train.batch_size = 100     # batch size
++        self.train.drop_last = False    # optional reference-profile batch convention
++        self.train.matmul_precision = "highest"
++        self.train.cudnn_benchmark = False
++        self.train.cudnn_allow_tf32 = None
+         self.train.num_epochs = 2000    # number of training epochs
+         self.train.seed = 1             # seed for training (for reproducibility)
+ 
+diff --git a/robomimic/config/diffusion_policy_config.py b/robomimic/config/diffusion_policy_config.py
+index 43c2877..a199e3d 100644
+--- a/robomimic/config/diffusion_policy_config.py
++++ b/robomimic/config/diffusion_policy_config.py
+@@ -17,6 +17,8 @@ class DiffusionPolicyConfig(BaseConfig):
+         
+         # optimization parameters
+         self.algo.optim_params.policy.optimizer_type = "adamw"
++        self.algo.optim_params.policy.betas = [0.9, 0.999]
++        self.algo.optim_params.policy.eps = 1e-8
+         self.algo.optim_params.policy.learning_rate.initial = 1e-4      # policy learning rate
+         self.algo.optim_params.policy.learning_rate.decay_factor = 0.1  # factor to decay LR by (if epoch schedule non-empty)
+         self.algo.optim_params.policy.learning_rate.step_every_batch = True
+diff --git a/robomimic/models/base_nets.py b/robomimic/models/base_nets.py
+index eee8402..3eba6d4 100644
+--- a/robomimic/models/base_nets.py
++++ b/robomimic/models/base_nets.py
+@@ -512,6 +512,7 @@ class ResNet18Conv(ConvBase):
+         input_channel=3,
+         pretrained=False,
+         input_coord_conv=False,
++        imagenet_norm=False,
+     ):
+         """
+         Args:
+@@ -534,6 +535,17 @@ class ResNet18Conv(ConvBase):
+         self._input_coord_conv = input_coord_conv
+         self._input_channel = input_channel
+         self.nets = torch.nn.Sequential(*(list(net.children())[:-2]))
++        self._imagenet_norm = imagenet_norm
++        if imagenet_norm:
++            if input_channel != 3:
++                raise ValueError("ImageNet normalization requires three RGB channels")
++            self.register_buffer("image_mean", torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1))
++            self.register_buffer("image_std", torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1))
++
++    def forward(self, inputs):
++        if self._imagenet_norm:
++            inputs = (inputs - self.image_mean) / self.image_std
++        return super().forward(inputs)
+ 
+     def output_shape(self, input_shape):
+         """
+diff --git a/robomimic/models/obs_core.py b/robomimic/models/obs_core.py
+index 1ac8b62..8698999 100644
+--- a/robomimic/models/obs_core.py
++++ b/robomimic/models/obs_core.py
+@@ -626,6 +626,16 @@ class CropRandomizer(Randomizer):
+         return msg
+ 
+ 
++class RelativeCropRandomizer(CropRandomizer):
++    """Use the reference crop ratio while preserving each task camera's pixels."""
++
++    def __init__(self, input_shape, crop_fraction=76 / 84, num_crops=1, pos_enc=False):
++        if not 0 < crop_fraction < 1:
++            raise ValueError("crop_fraction must be between zero and one")
++        crop_height, crop_width = [max(1, round(size * crop_fraction)) for size in input_shape[1:]]
++        super().__init__(input_shape, crop_height, crop_width, num_crops, pos_enc)
++
++
+ class ColorRandomizer(Randomizer):
+     """
+     Randomly sample color jitter at input, and then average across color jtters at output.
+diff --git a/robomimic/scripts/train.py b/robomimic/scripts/train.py
+index 39259bf..1fbce59 100644
+--- a/robomimic/scripts/train.py
++++ b/robomimic/scripts/train.py
+@@ -52,6 +52,10 @@ def train(config, device, resume=False):
+     torch.manual_seed(config.train.seed)
+ 
+     torch.set_num_threads(2)
++    torch.set_float32_matmul_precision(config.train.get("matmul_precision", "highest"))
++    torch.backends.cudnn.benchmark = device.type == "cuda" and config.train.get("cudnn_benchmark", False)
++    if config.train.get("cudnn_allow_tf32") is not None:
++        torch.backends.cudnn.allow_tf32 = config.train.cudnn_allow_tf32
+ 
+     print("\n============= New Training Run with Config =============")
+     print(config)
+@@ -156,7 +160,10 @@ def train(config, device, resume=False):
+     # load training data
+     trainset, validset = TrainUtils.load_data_for_training(
+         config, obs_keys=shape_meta["all_obs_keys"])
+-    train_sampler = trainset.get_dataset_sampler()
++    full_train_pass = config.experiment.epoch_every_n_steps is None
++    full_valid_pass = config.experiment.validation_epoch_every_n_steps is None
++    single_dataset = len(config.train.data) == 1
++    train_sampler = None if full_train_pass and single_dataset else trainset.get_dataset_sampler()
+     print("\n============= Training Dataset =============")
+     print(trainset)
+     print("")
+@@ -180,20 +187,24 @@ def train(config, device, resume=False):
+         batch_size=config.train.batch_size,
+         shuffle=(train_sampler is None),
+         num_workers=config.train.num_data_workers,
+-        drop_last=True
++        pin_memory=device.type == "cuda",
++        persistent_workers=config.train.num_data_workers > 0,
++        drop_last=(not full_train_pass) or config.train.get("drop_last", False)
+     )
+ 
+     if config.experiment.validate:
+         # cap num workers for validation dataset at 1
+         num_workers = min(config.train.num_data_workers, 1)
+-        valid_sampler = validset.get_dataset_sampler()
++        valid_sampler = None if full_valid_pass and single_dataset else validset.get_dataset_sampler()
+         valid_loader = DataLoader(
+             dataset=validset,
+             sampler=valid_sampler,
+             batch_size=config.train.batch_size,
+             shuffle=(valid_sampler is None),
+             num_workers=num_workers,
+-            drop_last=True
++            pin_memory=device.type == "cuda",
++            persistent_workers=num_workers > 0,
++            drop_last=(not full_valid_pass) or config.train.get("drop_last", False)
+         )
+     else:
+         valid_loader = None
+@@ -201,26 +212,27 @@ def train(config, device, resume=False):
+     # number of learning steps per epoch (defaults to a full dataset pass)
+     train_num_steps = config.experiment.epoch_every_n_steps
+     valid_num_steps = config.experiment.validation_epoch_every_n_steps
++    train_batches_per_epoch = len(train_loader) if train_num_steps is None else train_num_steps
+ 
+     # add info to optim_params
+     with config.values_unlocked():
+         if "optim_params" in config.algo:
+             # add info to optim_params of each net
+             for k in config.algo.optim_params:
+-                config.algo.optim_params[k]["num_train_batches"] = len(trainset) if train_num_steps is None else train_num_steps
++                config.algo.optim_params[k]["num_train_batches"] = train_batches_per_epoch
+                 config.algo.optim_params[k]["num_epochs"] = config.train.num_epochs
+         # handling for "hbc" and "iris" algorithms
+         if config.algo_name == "hbc":
+             for sub_algo in ["planner", "actor"]:
+                 # add info to optim_params of each net
+                 for k in config.algo[sub_algo].optim_params:
+-                    config.algo[sub_algo].optim_params[k]["num_train_batches"] = len(trainset) if train_num_steps is None else train_num_steps
++                    config.algo[sub_algo].optim_params[k]["num_train_batches"] = train_batches_per_epoch
+                     config.algo[sub_algo].optim_params[k]["num_epochs"] = config.train.num_epochs
+         if config.algo_name == "iris":
+             for sub_algo in ["planner", "value"]:
+                 # add info to optim_params of each net
+                 for k in config.algo["value_planner"][sub_algo].optim_params:
+-                    config.algo["value_planner"][sub_algo].optim_params[k]["num_train_batches"] = len(trainset) if train_num_steps is None else train_num_steps
++                    config.algo["value_planner"][sub_algo].optim_params[k]["num_train_batches"] = train_batches_per_epoch
+                     config.algo["value_planner"][sub_algo].optim_params[k]["num_epochs"] = config.train.num_epochs
+ 
+     # setup for a new training run
+@@ -267,6 +279,9 @@ def train(config, device, resume=False):
+ 
+     print("\n============= Model Summary =============")
+     print(model)  # print model summary
++    print("Trainable parameters: {:,}".format(sum(p.numel() for p in model.nets.parameters() if p.requires_grad)))
++    print("Math: matmul={}, cuDNN TF32={}, cuDNN benchmark={}".format(
++        torch.get_float32_matmul_precision(), torch.backends.cudnn.allow_tf32, torch.backends.cudnn.benchmark))
+     print("")
+ 
+     # print all warnings before training begins
+@@ -332,7 +347,8 @@ def train(config, device, resume=False):
+         # Evaluate the model on validation set
+         if config.experiment.validate:
+             with torch.no_grad():
+-                step_log = TrainUtils.run_epoch(model=model, data_loader=valid_loader, epoch=epoch, validate=True, num_steps=valid_num_steps)
++                step_log = TrainUtils.run_epoch(model=model, data_loader=valid_loader, epoch=epoch, validate=True,
++                                               num_steps=valid_num_steps, obs_normalization_stats=obs_normalization_stats)
+             for k, v in step_log.items():
+                 if k.startswith("Time_"):
+                     data_logger.record("Timing_Stats/Valid_{}".format(k[5:]), v, epoch)
+@@ -424,9 +440,13 @@ def train(config, device, resume=False):
+                 shape_meta=shape_meta_list[0] if len(shape_meta_list)==1 else shape_meta_list,
+                 variable_state=variable_state,
+                 ckpt_path=os.path.join(ckpt_dir, epoch_ckpt_name + ".pth"),
++                weights_only=config.experiment.save.get("weights_only", False),
+                 obs_normalization_stats=obs_normalization_stats,
+                 action_normalization_stats=action_normalization_stats,
+             )
++            TrainUtils.prune_validation_checkpoints(
++                ckpt_dir, config.experiment.save.get("keep_best_validation"),
++                config.experiment.save.every_n_epochs, config.experiment.save.epochs)
+ 
+         # always save latest model for resume functionality
+         print("\nsaving latest model at {}...\n".format(latest_model_path))
+@@ -459,6 +479,11 @@ def main(args):
+ 
+     if args.config is not None:
+         ext_cfg = json.load(open(args.config, 'r'))
++        # Saved run configs include derived scheduler dimensions. They are
++        # recomputed from this run's loaders below, rather than schema options.
++        for optimizer in ext_cfg.get("algo", {}).get("optim_params", {}).values():
++            optimizer.pop("num_train_batches", None)
++            optimizer.pop("num_epochs", None)
+         config = config_factory(ext_cfg["algo_name"])
+         # update config with external json - this will throw errors if
+         # the external config has keys not present in the base algo config
+diff --git a/robomimic/utils/dataset.py b/robomimic/utils/dataset.py
+index b115909..d691cdb 100644
+--- a/robomimic/utils/dataset.py
++++ b/robomimic/utils/dataset.py
+@@ -40,6 +40,9 @@ class SequenceDataset(torch.utils.data.Dataset):
+         load_next_obs=True,
+         lang=None,
+         demo_limit=None,
++        obs_seq_length=None,
++        pad_seq_length_steps=None,
++        obs_normalization_mode="gaussian",
+     ):
+         """
+         Dataset class for fetching sequences of experience.
+@@ -93,10 +96,14 @@ class SequenceDataset(torch.utils.data.Dataset):
+             lang: language instruction for this dataset
+ 
+             demo_limit (int): if provided, limit the number of demonstrations to load from the dataset.
++
++            obs_seq_length (int): length of the current observation sequence before adding frame history.
++                Defaults to seq_length without changing the action sequence or sampled indices.
+         """
+         super(SequenceDataset, self).__init__()
+ 
+         self.hdf5_path = os.path.expanduser(hdf5_path)
++        self.obs_normalization_mode = obs_normalization_mode
+         self.hdf5_use_swmr = hdf5_use_swmr
+         self.hdf5_normalize_obs = hdf5_normalize_obs
+         self._hdf5_file = None
+@@ -128,6 +135,8 @@ class SequenceDataset(torch.utils.data.Dataset):
+ 
+         self.seq_length = seq_length
+         assert self.seq_length >= 1
++        self.obs_seq_length = self.seq_length if obs_seq_length is None else obs_seq_length
++        assert 1 <= self.obs_seq_length <= self.seq_length
+ 
+         self.goal_mode = goal_mode
+         if self.goal_mode is not None:
+@@ -136,6 +145,9 @@ class SequenceDataset(torch.utils.data.Dataset):
+             assert self.goal_mode != "last"  # we use last next_obs as goal
+ 
+         self.pad_seq_length = pad_seq_length
++        self.pad_seq_length_steps = pad_seq_length_steps
++        if pad_seq_length_steps is not None and (pad_seq_length_steps < 0 or not pad_seq_length):
++            raise ValueError("limited right padding requires pad_seq_length=True and nonnegative steps")
+         self.pad_frame_stack = pad_frame_stack
+         self.get_pad_mask = get_pad_mask
+ 
+@@ -228,6 +240,10 @@ class SequenceDataset(torch.utils.data.Dataset):
+                 num_sequences -= (self.n_frame_stack - 1)
+             if not self.pad_seq_length:
+                 num_sequences -= (self.seq_length - 1)
++            elif self.pad_seq_length_steps is not None:
++                # Match DP's SequenceSampler: starts at -(To-1), ends at
++                # length - Tp + pad_after. Actions are aligned to frame history.
++                num_sequences -= max(0, self.seq_length - self.n_frame_stack - self.pad_seq_length_steps)
+ 
+             if self.pad_seq_length:
+                 assert demo_length >= 1  # sequence needs to have at least one sample
+@@ -340,6 +356,32 @@ class SequenceDataset(torch.utils.data.Dataset):
+ 
+         # Run through all trajectories. For each one, compute minimal observation statistics, and then aggregate
+         # with the previous statistics.
++        if self.obs_normalization_mode == "dp_range":
++            # DP's official replay dataset fits its normalizer before applying
++            # train/validation masks. RGB and quaternions have fixed ranges.
++            result = {}
++            names = list(self.hdf5_file["data"])
++            for key in self.obs_keys:
++                sample = self.hdf5_file[f"data/{names[0]}/obs/{key}"]
++                if ObsUtils.key_is_obs_modality(key, "rgb"):
++                    shape = (1, sample.shape[-1], sample.shape[1], sample.shape[2])
++                    result[key] = dict(offset=np.full(shape, 0.5, np.float32),
++                                       scale=np.full(shape, 0.5, np.float32))
++                    continue
++                if key.endswith("quat"):
++                    shape = (1, *sample.shape[1:])
++                    result[key] = dict(offset=np.zeros(shape, np.float32), scale=np.ones(shape, np.float32))
++                    continue
++                low = np.full(sample.shape[1:], np.inf, np.float32)
++                high = np.full(sample.shape[1:], -np.inf, np.float32)
++                for name in names:
++                    values = self.hdf5_file[f"data/{name}/obs/{key}"][:].astype(np.float32)
++                    low = np.minimum(low, values.min(axis=0))
++                    high = np.maximum(high, values.max(axis=0))
++                constant = high - low < 1e-7
++                result[key] = dict(offset=np.where(constant, low, (low + high) / 2)[None],
++                                   scale=np.where(constant, 1., (high - low) / 2)[None])
++            return result
+         ep = self.demos[0]
+         obs_traj = {k: self.hdf5_file["data/{}/obs/{}".format(ep, k)][()].astype('float32') for k in self.obs_keys}
+         obs_traj = ObsUtils.process_obs_dict(obs_traj)
+@@ -379,11 +421,13 @@ class SequenceDataset(torch.utils.data.Dataset):
+         return action_traj
+    
+     def get_action_stats(self):
+-        ep = self.demos[0]
++        names = (list(self.hdf5_file["data"]) if any(
++            value.get("normalization") == "dp_range" for value in self.action_config.values()) else self.demos)
++        ep = names[0]
+         action_traj = self.get_action_traj(ep)
+         action_stats = _compute_traj_stats(action_traj)
+         print("SequenceDataset: normalizing actions...")
+-        for ep in LogUtils.custom_tqdm(self.demos[1:]):
++        for ep in LogUtils.custom_tqdm(names[1:]):
+             action_traj = self.get_action_traj(ep)
+             traj_stats = _compute_traj_stats(action_traj)
+             action_stats = _aggregate_traj_stats(action_stats, traj_stats)
+@@ -482,7 +526,7 @@ class SequenceDataset(torch.utils.data.Dataset):
+             index_in_demo=index_in_demo,
+             keys=self.obs_keys,
+             num_frames_to_stack=self.n_frame_stack - 1,
+-            seq_length=self.seq_length,
++            seq_length=self.obs_seq_length,
+             prefix="obs"
+         )
+ 
+@@ -859,14 +903,14 @@ def action_stats_to_normalization_stats(action_stats, action_config):
+                 "scale": np.ones_like(action_stats[action_key]["mean"], dtype=np.float32),
+                 "offset": np.zeros_like(action_stats[action_key]["mean"], dtype=np.float32)
+             }
+-        elif norm_method == "min_max":
++        elif norm_method in ("min_max", "dp_range"):
+             # normalize min to -1 and max to 1
+-            range_eps = 1e-4
++            range_eps = 1e-7 if norm_method == "dp_range" else 1e-4
+             input_min = action_stats[action_key]["min"].astype(np.float32)
+             input_max = action_stats[action_key]["max"].astype(np.float32)
+             # instead of -1 and 1 use numbers just below threshold to prevent numerical instability issues
+-            output_min = -0.999999
+-            output_max = 0.999999
++            output_min = -1.0 if norm_method == "dp_range" else -0.999999
++            output_max = 1.0 if norm_method == "dp_range" else 0.999999
+             
+             # ignore input dimensions that is too small to prevent division by zero
+             input_range = input_max - input_min
+diff --git a/robomimic/utils/lang_utils.py b/robomimic/utils/lang_utils.py
+index bbb3bbe..ad5bd9a 100644
+--- a/robomimic/utils/lang_utils.py
++++ b/robomimic/utils/lang_utils.py
+@@ -1,19 +1,23 @@
+ import os
+-from transformers import AutoModel, pipeline, AutoTokenizer, CLIPTextModelWithProjection
+-
+-os.environ["TOKENIZERS_PARALLELISM"] = "true" # needed to suppress warning about potential deadlock
+-tokenizer = "openai/clip-vit-large-patch14" #"openai/clip-vit-base-patch32"
+-lang_emb_model = CLIPTextModelWithProjection.from_pretrained(
+-    tokenizer,
+-    cache_dir=os.path.expanduser(os.path.join(os.environ.get("HF_HOME", "~/tmp"), "clip"))
+-).eval()
+-tz = AutoTokenizer.from_pretrained(tokenizer, TOKENIZERS_PARALLELISM=True)
++from functools import lru_cache
+ 
+ LANG_EMB_OBS_KEY = "lang_emb"
+ 
++@lru_cache(maxsize=1)
++def _load_clip():
++    from transformers import AutoTokenizer, CLIPTextModelWithProjection
++
++    os.environ["TOKENIZERS_PARALLELISM"] = "true"
++    name = "openai/clip-vit-large-patch14"
++    model = CLIPTextModelWithProjection.from_pretrained(
++        name, cache_dir=os.path.expanduser(os.path.join(os.environ.get("HF_HOME", "~/tmp"), "clip"))
++    ).eval()
++    return model, AutoTokenizer.from_pretrained(name, TOKENIZERS_PARALLELISM=True)
++
+ def get_lang_emb(lang):
+     if lang is None:
+         return None
++    lang_emb_model, tz = _load_clip()
+     
+     tokens = tz(
+         text=lang,                   # the sentence to be encoded
+@@ -28,4 +32,4 @@ def get_lang_emb(lang):
+     return lang_emb
+ 
+ def get_lang_emb_shape():
+-    return list(get_lang_emb('dummy').shape)
+\ No newline at end of file
++    return list(get_lang_emb('dummy').shape)
+diff --git a/robomimic/utils/tensor_utils.py b/robomimic/utils/tensor_utils.py
+index ec2063b..ca5b733 100644
+--- a/robomimic/utils/tensor_utils.py
++++ b/robomimic/utils/tensor_utils.py
+@@ -255,7 +255,7 @@ def contiguous(x):
+     )
+ 
+ 
+-def to_device(x, device):
++def to_device(x, device, non_blocking=False):
+     """
+     Sends all torch tensors in nested dictionary or list or tuple to device
+     @device, and returns a new nested structure.
+@@ -263,6 +263,7 @@ def to_device(x, device):
+     Args:
+         x (dict or list or tuple): a possibly nested dictionary or list or tuple
+         device (torch.Device): device to send tensors to
++        non_blocking (bool): allow asynchronous copies from pinned CPU memory
+ 
+     Returns:
+         y (dict or list or tuple): new nested dict-list-tuple
+@@ -270,7 +271,7 @@ def to_device(x, device):
+     return recursive_dict_list_tuple_apply(
+         x,
+         {
+-            torch.Tensor: lambda x, d=device: x.to(d),
++            torch.Tensor: lambda x, d=device: x.to(d, non_blocking=non_blocking),
+             type(None): lambda x: x,
+         }
+     )
+diff --git a/robomimic/utils/torch_utils.py b/robomimic/utils/torch_utils.py
+index b1ce556..79c938a 100644
+--- a/robomimic/utils/torch_utils.py
++++ b/robomimic/utils/torch_utils.py
+@@ -111,12 +111,16 @@ def optimizer_from_optim_params(net_optim_params, net):
+             params=net.parameters(),
+             lr=lr,
+             weight_decay=net_optim_params["regularization"]["L2"],
++            betas=tuple(net_optim_params.get("betas", (0.9, 0.999))),
++            eps=net_optim_params.get("eps", 1e-8),
+         )
+     elif optimizer_type == "adamw":
+         return optim.AdamW(
+             params=net.parameters(),
+             lr=lr,
+             weight_decay=net_optim_params["regularization"]["L2"],
++            betas=tuple(net_optim_params.get("betas", (0.9, 0.999))),
++            eps=net_optim_params.get("eps", 1e-8),
+         )
+ 
+ 
+@@ -259,11 +263,10 @@ def backprop_for_loss(net, optim, loss, max_grad_norm=None, retain_graph=False):
+         torch.nn.utils.clip_grad_norm_(net.parameters(), max_grad_norm)
+ 
+     # compute grad norms
+-    grad_norms = 0.
+-    for p in net.parameters():
+-        # only clip gradients for parameters for which requires_grad is True
+-        if p.grad is not None:
+-            grad_norms += p.grad.data.norm(2).pow(2).item()
++    # Aggregate on the device before reading the logging value. A separate
++    # .item() per parameter forces hundreds of CPU / GPU synchronizations.
++    squared_norms = [p.grad.detach().norm(2).pow(2) for p in net.parameters() if p.grad is not None]
++    grad_norms = torch.stack(squared_norms).sum().item() if squared_norms else 0.
+ 
+     # step
+     optim.step()
+diff --git a/robomimic/utils/train_utils.py b/robomimic/utils/train_utils.py
+index 5d44bc7..26cab21 100644
+--- a/robomimic/utils/train_utils.py
++++ b/robomimic/utils/train_utils.py
+@@ -8,6 +8,7 @@ import time
+ import datetime
+ import shutil
+ import json
++import re
+ import h5py
+ import imageio
+ import numpy as np
+@@ -114,7 +115,8 @@ def load_data_for_training(config, obs_keys):
+ 
+     # load the dataset into memory
+     if config.experiment.validate:
+-        assert not config.train.hdf5_normalize_obs, "no support for observation normalization with validation data yet"
++        assert not config.train.hdf5_normalize_obs or config.train.get("obs_normalization_mode") == "dp_range", \
++            "validation observation normalization requires the reference dp_range mode"
+         assert (train_filter_by_attribute is not None) and (valid_filter_by_attribute is not None), \
+             "did not specify filter keys corresponding to train and valid split in dataset" \
+             " - please fill config.train.hdf5_filter_key and config.train.hdf5_validation_filter_key"
+@@ -132,6 +134,8 @@ def load_data_for_training(config, obs_keys):
+                 "validation demonstrations!"
+         train_dataset = dataset_factory(config, obs_keys, filter_by_attribute=train_filter_by_attribute)
+         valid_dataset = dataset_factory(config, obs_keys, filter_by_attribute=valid_filter_by_attribute)
++        # Use the same action coordinates for training and validation.
++        valid_dataset.set_action_normalization_stats(train_dataset.get_action_normalization_stats())
+     else:
+         train_dataset = dataset_factory(config, obs_keys, filter_by_attribute=train_filter_by_attribute)
+         valid_dataset = None
+@@ -180,17 +184,24 @@ def dataset_factory(config, obs_keys, filter_by_attribute=None, dataset_path=Non
+         seq_length=config.train.seq_length,
+         pad_frame_stack=config.train.pad_frame_stack,
+         pad_seq_length=config.train.pad_seq_length,
++        pad_seq_length_steps=config.train.get("pad_seq_length_steps", None),
+         get_pad_mask=False,
+         goal_mode=config.train.goal_mode,
+         hdf5_cache_mode=config.train.hdf5_cache_mode,
+         hdf5_use_swmr=config.train.hdf5_use_swmr,
+         hdf5_normalize_obs=config.train.hdf5_normalize_obs,
++        obs_normalization_mode=config.train.get("obs_normalization_mode", "gaussian"),
+         filter_by_attribute=filter_by_attribute,
+     )
+ 
+     ds_kwargs["hdf5_path"] = [ds_cfg["path"] for ds_cfg in config.train.data]
+     ds_kwargs["filter_by_attribute"] = [ds_cfg.get("filter_key", filter_by_attribute) for ds_cfg in config.train.data]
+     ds_kwargs["demo_limit"] = [ds_cfg.get("demo_limit", None) for ds_cfg in config.train.data]
++    if config.algo_name == "diffusion_policy":
++        # The observation encoder consumes only the first To frames. Keep the
++        # action horizon and the frame-stack alignment used for supervision.
++        obs_length = config.algo.horizon.observation_horizon - config.train.frame_stack + 1
++        ds_kwargs["obs_seq_length"] = min(config.train.seq_length, max(1, obs_length))
+     ds_weights = [ds_cfg.get("weight", 1.0) for ds_cfg in config.train.data]
+ 
+     meta_ds_kwargs = dict()
+@@ -586,7 +597,26 @@ def should_save_from_rollout_logs(
+     )
+ 
+ 
+-def save_model(model, config, env_meta, shape_meta, ckpt_path, variable_state=None, obs_normalization_stats=None, action_normalization_stats=None):
++def prune_validation_checkpoints(directory, keep, every_n_epochs=None, protected_epochs=()):
++    """Keep best loss files plus all explicit / periodic snapshots in this run."""
++    if keep is None:
++        return
++    if keep < 1:
++        raise ValueError("keep_best_validation must be positive")
++    candidates = []
++    for name in os.listdir(directory):
++        match = re.fullmatch(r"model_epoch_(\d+)_best_validation_([-+0-9.eE]+)\.pth", name)
++        if match:
++            candidates.append((float(match[2]), -int(match[1]), name))
++    best = {name for _, _, name in sorted(candidates)[:keep]}
++    for _, negative_epoch, name in candidates:
++        epoch = -negative_epoch
++        protected = epoch in protected_epochs or (every_n_epochs and epoch % every_n_epochs == 0)
++        if name not in best and not protected:
++            os.remove(os.path.join(directory, name))
++
++
++def save_model(model, config, env_meta, shape_meta, ckpt_path, variable_state=None, obs_normalization_stats=None, action_normalization_stats=None, weights_only=False):
+     """
+     Save model to a torch pth file.
+ 
+@@ -624,6 +654,9 @@ def save_model(model, config, env_meta, shape_meta, ckpt_path, variable_state=No
+         shape_metadata=shape_meta,
+         variable_state=variable_state,
+     )
++    if weights_only:
++        params["model"].pop("optimizers", None)
++        params["model"].pop("lr_schedulers", None)
+     if obs_normalization_stats is not None:
+         assert config.train.hdf5_normalize_obs
+         obs_normalization_stats = deepcopy(obs_normalization_stats)
+@@ -696,7 +729,8 @@ def run_epoch(model, data_loader, epoch, validate=False, num_steps=None, obs_nor
+         t = time.time()
+         info = model.train_on_batch(input_batch, epoch, validate=validate)
+         timing_stats["Train_Batch"].append(time.time() - t)
+-        model.on_gradient_step()
++        if not validate:
++            model.on_gradient_step()
+ 
+         # tensorboard logging
+         t = time.time()

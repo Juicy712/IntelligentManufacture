@@ -1,0 +1,531 @@
+{
+  "checkpoint": "outputs/checkpoints/model_epoch_317.pth",
+  "device": "cuda",
+  "opener": "v11_concurrent",
+  "jitter_m": 0.004,
+  "horizon": 1500,
+  "settle_steps": 10,
+  "criteria": {
+    "success": "collision_free AND bin_success",
+    "bin": "released, no gripper contact, touching bin floor, bottle base and mouth inside, linear speed < 0.035 m/s for settle_steps",
+    "collision": "active MuJoCo contacts with distance <= 0 at physics substeps; exclude gripper/workpiece, opener/cap, opener reset and internal tool contacts",
+    "limitation": "collision-disabled geometry is not checked; opening and drainage are diagnostic only"
+  },
+  "requested_episodes": 10,
+  "completed": true,
+  "episodes": [
+    {
+      "seed": 113,
+      "initial_bottle_xyz": [
+        -0.053435375149755535,
+        -0.13279304840088196,
+        0.802
+      ],
+      "steps": 951,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "collision_free": false,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 23776,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 440,
+            "first_time_s": 21.99199999999869,
+            "contact_samples": 3513,
+            "max_penetration_m": 0.0007403339365121703
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 844,
+            "first_time_s": 42.17600000000558,
+            "contact_samples": 34,
+            "max_penetration_m": 0.0010378887827504624
+          }
+        ]
+      },
+      "success": false,
+      "failed_reason": "robot_collision",
+      "fixture_loaded": true,
+      "opened": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "process_success": true,
+      "final_bottle_xyz": [
+        0.07681851426099603,
+        -0.13542226460513432,
+        0.8014653100628065
+      ]
+    },
+    {
+      "seed": 114,
+      "initial_bottle_xyz": [
+        -0.048176893803922524,
+        -0.1328627270629742,
+        0.802
+      ],
+      "steps": 966,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "collision_free": false,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24151,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 441,
+            "first_time_s": 22.04399999999866,
+            "contact_samples": 3499,
+            "max_penetration_m": 0.0007395647492059486
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 858,
+            "first_time_s": 42.87400000000643,
+            "contact_samples": 34,
+            "max_penetration_m": 0.0010189843850568758
+          }
+        ]
+      },
+      "success": false,
+      "failed_reason": "robot_collision",
+      "fixture_loaded": true,
+      "opened": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "process_success": true,
+      "final_bottle_xyz": [
+        0.07533610156096147,
+        -0.13363891433356745,
+        0.8014506601648334
+      ]
+    },
+    {
+      "seed": 115,
+      "initial_bottle_xyz": [
+        -0.04838129580648976,
+        -0.12917032742827722,
+        0.802
+      ],
+      "steps": 1133,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "collision_free": false,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 28326,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 471,
+            "first_time_s": 23.50599999999785,
+            "contact_samples": 3177,
+            "max_penetration_m": 0.000815360351095802
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 1030,
+            "first_time_s": 51.48200000001695,
+            "contact_samples": 32,
+            "max_penetration_m": 0.0008261664397817316
+          }
+        ]
+      },
+      "success": false,
+      "failed_reason": "robot_collision",
+      "fixture_loaded": true,
+      "opened": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "process_success": true,
+      "final_bottle_xyz": [
+        0.07571303060000371,
+        -0.1336597524469829,
+        0.8016066839340468
+      ]
+    },
+    {
+      "seed": 116,
+      "initial_bottle_xyz": [
+        -0.05262104187302912,
+        -0.1269846230829068,
+        0.802
+      ],
+      "steps": 969,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "collision_free": false,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24226,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 437,
+            "first_time_s": 21.841999999998773,
+            "contact_samples": 3983,
+            "max_penetration_m": 0.0008604128448681805
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 869,
+            "first_time_s": 43.416000000007095,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0009023279857418576
+          }
+        ]
+      },
+      "success": false,
+      "failed_reason": "robot_collision",
+      "fixture_loaded": true,
+      "opened": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "process_success": true,
+      "final_bottle_xyz": [
+        0.07750598477973411,
+        -0.13665621776895082,
+        0.8024273242672116
+      ]
+    },
+    {
+      "seed": 117,
+      "initial_bottle_xyz": [
+        -0.04699990591940912,
+        -0.13273695211434614,
+        0.802
+      ],
+      "steps": 952,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "collision_free": false,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 23801,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 433,
+            "first_time_s": 21.643999999998883,
+            "contact_samples": 3788,
+            "max_penetration_m": 0.0007238444308849215
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 850,
+            "first_time_s": 42.466000000005934,
+            "contact_samples": 33,
+            "max_penetration_m": 0.000919715715292668
+          }
+        ]
+      },
+      "success": false,
+      "failed_reason": "robot_collision",
+      "fixture_loaded": true,
+      "opened": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "process_success": true,
+      "final_bottle_xyz": [
+        0.07810565614788634,
+        -0.13604113566303547,
+        0.80202333640131
+      ]
+    },
+    {
+      "seed": 118,
+      "initial_bottle_xyz": [
+        -0.04655448284299865,
+        -0.12649950466558454,
+        0.802
+      ],
+      "steps": 970,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "collision_free": false,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24251,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 433,
+            "first_time_s": 21.62999999999889,
+            "contact_samples": 3940,
+            "max_penetration_m": 0.0008404883625360453
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 869,
+            "first_time_s": 43.41400000000709,
+            "contact_samples": 34,
+            "max_penetration_m": 0.0010919226283254402
+          }
+        ]
+      },
+      "success": false,
+      "failed_reason": "robot_collision",
+      "fixture_loaded": true,
+      "opened": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "process_success": true,
+      "final_bottle_xyz": [
+        0.07705375853540147,
+        -0.13774672335307342,
+        0.8021627890333135
+      ]
+    },
+    {
+      "seed": 119,
+      "initial_bottle_xyz": [
+        -0.046350076805003124,
+        -0.12814310230017797,
+        0.802
+      ],
+      "steps": 984,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "collision_free": false,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24601,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 457,
+            "first_time_s": 22.83999999999822,
+            "contact_samples": 3680,
+            "max_penetration_m": 0.0008315405191301592
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 875,
+            "first_time_s": 43.72200000000747,
+            "contact_samples": 33,
+            "max_penetration_m": 0.000980239931708815
+          }
+        ]
+      },
+      "success": false,
+      "failed_reason": "robot_collision",
+      "fixture_loaded": true,
+      "opened": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "process_success": true,
+      "final_bottle_xyz": [
+        0.07343200796682918,
+        -0.13479113505400064,
+        0.8017675388726734
+      ]
+    },
+    {
+      "seed": 120,
+      "initial_bottle_xyz": [
+        -0.04717006752579533,
+        -0.13354344030051088,
+        0.802
+      ],
+      "steps": 975,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "collision_free": false,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24376,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 445,
+            "first_time_s": 22.219999999998564,
+            "contact_samples": 3548,
+            "max_penetration_m": 0.0008531655035601132
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 869,
+            "first_time_s": 43.40200000000708,
+            "contact_samples": 34,
+            "max_penetration_m": 0.001113761656938994
+          }
+        ]
+      },
+      "success": false,
+      "failed_reason": "robot_collision",
+      "fixture_loaded": true,
+      "opened": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "process_success": true,
+      "final_bottle_xyz": [
+        0.07586116475266129,
+        -0.1339849001590446,
+        0.8013740911181035
+      ]
+    },
+    {
+      "seed": 121,
+      "initial_bottle_xyz": [
+        -0.048937473529443776,
+        -0.13161678020957948,
+        0.802
+      ],
+      "steps": 950,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "collision_free": false,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 23751,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 432,
+            "first_time_s": 21.57999999999892,
+            "contact_samples": 3709,
+            "max_penetration_m": 0.0007336221926076653
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 850,
+            "first_time_s": 42.484000000005956,
+            "contact_samples": 34,
+            "max_penetration_m": 0.0009711317701153188
+          }
+        ]
+      },
+      "success": false,
+      "failed_reason": "robot_collision",
+      "fixture_loaded": true,
+      "opened": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "process_success": true,
+      "final_bottle_xyz": [
+        0.07738044616934292,
+        -0.13781056384607102,
+        0.801957274904611
+      ]
+    },
+    {
+      "seed": 122,
+      "initial_bottle_xyz": [
+        -0.047397179384039034,
+        -0.132595007991094,
+        0.802
+      ],
+      "steps": 989,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "collision_free": false,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24726,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 438,
+            "first_time_s": 21.86799999999876,
+            "contact_samples": 3005,
+            "max_penetration_m": 0.0008500074815221198
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 828,
+            "first_time_s": 41.378000000004604,
+            "contact_samples": 32,
+            "max_penetration_m": 0.0009100986122968502
+          }
+        ]
+      },
+      "success": false,
+      "failed_reason": "robot_collision",
+      "fixture_loaded": true,
+      "opened": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "process_success": true,
+      "final_bottle_xyz": [
+        0.07253167475457274,
+        -0.13394798767786842,
+        0.8016239182345923
+      ]
+    }
+  ],
+  "successes": 0,
+  "bin_successes": 10,
+  "collision_free_episodes": 0
+}

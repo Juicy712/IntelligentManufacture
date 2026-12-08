@@ -1,0 +1,49 @@
+<mujoco model="v11_simple_opener">
+  <worldbody>
+    <body name="mount" quat="0.707107 0 0 -0.707107">
+      <inertial mass="0.26" pos="0 0 0.038" diaginertia="0.00018 0.00018 0.00012"/>
+      <geom name="flange" type="cylinder" pos="0 0 0.010" size="0.029 0.010"
+            rgba="0.78 0.79 0.77 1" group="1" contype="0" conaffinity="0"/>
+      <geom name="shaft" type="cylinder" pos="0 0 0.034" size="0.010 0.017"
+            rgba="0.88 0.89 0.87 1" group="1" contype="0" conaffinity="0"/>
+      <site name="ft_frame" size="0.001" rgba="0 0 0 0"/>
+      <body name="eef" pos="0 0 0.105">
+        <site name="grip_site" size="0.002" group="1" rgba="0 0 0 0"/>
+        <site name="grip_site_cylinder" size="0.001 0.002" group="1" rgba="0 0 0 0"/>
+        <geom name="sleeve" type="cylinder" pos="0 0 -0.021" size="0.026 0.029"
+              rgba="0.88 0.91 0.90 0.36" group="1" contype="0" conaffinity="0"/>
+        <geom name="sleeve_top" type="cylinder" pos="0 0 -0.048" size="0.026 0.002"
+              rgba="0.84 0.86 0.84 1" group="1" contype="0" conaffinity="0"/>
+        <!-- Hollow collision envelope with 24 mm nominal internal clearance from the axis. -->
+        <geom name="wall_0" type="box" pos="0.0255 0 -0.021" size="0.0015 0.0147 0.029"
+              group="0" contype="0" conaffinity="1"/>
+        <geom name="wall_1" type="box" pos="0.01275 0.02208 -0.021" size="0.0015 0.0147 0.029"
+              quat="0.8660254 0 0 0.5" group="0" contype="0" conaffinity="1"/>
+        <geom name="wall_2" type="box" pos="-0.01275 0.02208 -0.021" size="0.0015 0.0147 0.029"
+              quat="0.5 0 0 0.8660254" group="0" contype="0" conaffinity="1"/>
+        <geom name="wall_3" type="box" pos="-0.0255 0 -0.021" size="0.0015 0.0147 0.029"
+              quat="0 0 0 1" group="0" contype="0" conaffinity="1"/>
+        <geom name="wall_4" type="box" pos="-0.01275 -0.02208 -0.021" size="0.0015 0.0147 0.029"
+              quat="-0.5 0 0 0.8660254" group="0" contype="0" conaffinity="1"/>
+        <geom name="wall_5" type="box" pos="0.01275 -0.02208 -0.021" size="0.0015 0.0147 0.029"
+              quat="0.8660254 0 0 -0.5" group="0" contype="0" conaffinity="1"/>
+        <geom name="release_lever" type="capsule" fromto="-0.024 0 -0.012 -0.055 0 0" size="0.002"
+              rgba="0.62 0.59 0.49 1" group="1" contype="0" conaffinity="0"/>
+        <geom name="release_lug" type="sphere" pos="-0.055 0 0" size="0.004"
+              rgba="0.79 0.63 0.29 1" group="1" contype="0" conaffinity="1"/>
+        <body name="plunger">
+          <inertial mass="0.048" pos="0 0 -0.016" diaginertia="0.000021 0.000021 0.000012"/>
+          <joint name="press" type="slide" axis="0 0 -1" range="0 0.012"
+                 damping="1" stiffness="50" springref="-0.002" armature="0.005"
+                 solreflimit="0.004 1" solimplimit="0.95 0.99 0.00015"/>
+          <geom name="trigger_pad" type="sphere" size="0.006" rgba="0.74 0.60 0.31 1"
+                group="1" contype="0" conaffinity="1" priority="3" solref="-500000 -300"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <sensor>
+    <force name="force_ee" site="ft_frame"/>
+    <torque name="torque_ee" site="ft_frame"/>
+  </sensor>
+</mujoco>

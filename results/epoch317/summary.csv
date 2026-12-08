@@ -1,0 +1,11 @@
+seed,steps,fixture_loaded,opened,collected,liquid_recovery_success,bin_success,process_success,collision_free,success,failed_reason,expert_exempt_collision_free,expert_exempt_success,video_frames
+113,951,True,True,1.0,True,True,True,False,False,robot_collision,True,True,952
+114,966,True,True,1.0,True,True,True,False,False,robot_collision,True,True,967
+115,1133,True,True,1.0,True,True,True,False,False,robot_collision,True,True,1134
+116,969,True,True,1.0,True,True,True,False,False,robot_collision,True,True,970
+117,952,True,True,1.0,True,True,True,False,False,robot_collision,True,True,953
+118,970,True,True,1.0,True,True,True,False,False,robot_collision,True,True,971
+119,984,True,True,1.0,True,True,True,False,False,robot_collision,True,True,985
+120,975,True,True,1.0,True,True,True,False,False,robot_collision,True,True,976
+121,950,True,True,1.0,True,True,True,False,False,robot_collision,True,True,951
+122,989,True,True,1.0,True,True,True,False,False,robot_collision,True,True,990

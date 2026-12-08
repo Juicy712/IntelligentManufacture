@@ -1,0 +1,207 @@
+<mujoco model="v11_opener">
+  <worldbody>
+    <body name="v11_mount" quat="0.707107 0 0 -0.707107">
+      <inertial pos="0 0 0.028" mass="0.21" diaginertia="0.00016 0.00016 0.0001"/>
+      <geom name="flange" type="cylinder" pos="0 0 0.009" size="0.031 0.009"
+            rgba="0.68 0.72 0.75 1" group="1" contype="0" conaffinity="0"/>
+      <geom name="stem" type="cylinder" pos="0 0 0.034" size="0.011 0.016"
+            rgba="0.52 0.58 0.63 1" group="1" contype="0" conaffinity="0"/>
+      <geom name="carrier" type="cylinder" pos="0 0 0.053" size="0.037 0.004"
+            rgba="0.52 0.58 0.63 1" group="1" contype="0" conaffinity="0"/>
+      <site name="ft_frame" size="0.001" rgba="0 0 0 0"/>
+      <!-- The TCP lies at the nominal cap center. Local +Z points toward the bottle. -->
+      <body name="eef" pos="0 0 0.105">
+        <site name="grip_site" size="0.002" group="1" rgba="0 0 0 0"/>
+        <site name="grip_site_cylinder" size="0.001 0.002" group="1" rgba="0 0 0 0"/>
+        <!-- The shallow guide limits cap tilt while the three hooks support its lower rim. -->
+        <geom name="cap_stop" type="cylinder" pos="0 0 -0.0075" size="0.013 0.0015"
+              rgba="0.47 0.56 0.63 0.85" group="1" contype="0" conaffinity="1"/>
+        <geom name="guide_0" type="box" pos="0.018600 0.000000 -0.0025"
+              size="0.001 0.0106 0.004" quat="1.00000000 0 0 0.00000000" rgba="0.54 0.65 0.72 0.45"
+              group="1" contype="0" conaffinity="1"/>
+        <geom name="guide_1" type="box" pos="0.009300 0.016108 -0.0025"
+              size="0.001 0.0106 0.004" quat="0.86602540 0 0 0.50000000" rgba="0.54 0.65 0.72 0.45"
+              group="1" contype="0" conaffinity="1"/>
+        <geom name="guide_2" type="box" pos="-0.009300 0.016108 -0.0025"
+              size="0.001 0.0106 0.004" quat="0.50000000 0 0 0.86602540" rgba="0.54 0.65 0.72 0.45"
+              group="1" contype="0" conaffinity="1"/>
+        <geom name="guide_3" type="box" pos="-0.018600 0.000000 -0.0025"
+              size="0.001 0.0106 0.004" quat="0.00000000 0 0 1.00000000" rgba="0.54 0.65 0.72 0.45"
+              group="1" contype="0" conaffinity="1"/>
+        <geom name="guide_4" type="box" pos="-0.009300 -0.016108 -0.0025"
+              size="0.001 0.0106 0.004" quat="-0.50000000 0 0 0.86602540" rgba="0.54 0.65 0.72 0.45"
+              group="1" contype="0" conaffinity="1"/>
+        <geom name="guide_5" type="box" pos="0.009300 -0.016108 -0.0025"
+              size="0.001 0.0106 0.004" quat="-0.86602540 0 0 0.50000000" rgba="0.54 0.65 0.72 0.45"
+              group="1" contype="0" conaffinity="1"/>
+        <body name="press_ring" pos="0 0 -0.038">
+          <inertial pos="0 0 0" mass="0.048" diaginertia="0.00003 0.00003 0.00006"/>
+          <joint name="press" type="slide" axis="0 0 1" range="0 0.009"
+                 damping="5" stiffness="240" springref="-0.003" armature="0.005"/>
+          <geom name="ring_0" type="box" pos="0.034000 0.000000 0"
+                size="0.004 0.007063 0.0025" quat="1.00000000 0 0 0.00000000"
+                rgba="0.84 0.88 0.91 1" group="1" contype="0" conaffinity="0"/>
+          <geom name="ring_1" type="box" pos="0.031412 0.013011 0"
+                size="0.004 0.007063 0.0025" quat="0.98078528 0 0 0.19509032"
+                rgba="0.84 0.88 0.91 1" group="1" contype="0" conaffinity="0"/>
+          <geom name="ring_2" type="box" pos="0.024042 0.024042 0"
+                size="0.004 0.007063 0.0025" quat="0.92387953 0 0 0.38268343"
+                rgba="0.84 0.88 0.91 1" group="1" contype="0" conaffinity="0"/>
+          <geom name="ring_3" type="box" pos="0.013011 0.031412 0"
+                size="0.004 0.007063 0.0025" quat="0.83146961 0 0 0.55557023"
+                rgba="0.84 0.88 0.91 1" group="1" contype="0" conaffinity="0"/>
+          <geom name="ring_4" type="box" pos="0.000000 0.034000 0"
+                size="0.004 0.007063 0.0025" quat="0.70710678 0 0 0.70710678"
+                rgba="0.84 0.88 0.91 1" group="1" contype="0" conaffinity="0"/>
+          <geom name="ring_5" type="box" pos="-0.013011 0.031412 0"
+                size="0.004 0.007063 0.0025" quat="0.55557023 0 0 0.83146961"
+                rgba="0.84 0.88 0.91 1" group="1" contype="0" conaffinity="0"/>
+          <geom name="ring_6" type="box" pos="-0.024042 0.024042 0"
+                size="0.004 0.007063 0.0025" quat="0.38268343 0 0 0.92387953"
+                rgba="0.84 0.88 0.91 1" group="1" contype="0" conaffinity="0"/>
+          <geom name="ring_7" type="box" pos="-0.031412 0.013011 0"
+                size="0.004 0.007063 0.0025" quat="0.19509032 0 0 0.98078528"
+                rgba="0.84 0.88 0.91 1" group="1" contype="0" conaffinity="0"/>
+          <geom name="ring_8" type="box" pos="-0.034000 0.000000 0"
+                size="0.004 0.007063 0.0025" quat="0.00000000 0 0 1.00000000"
+                rgba="0.84 0.88 0.91 1" group="1" contype="0" conaffinity="0"/>
+          <geom name="ring_9" type="box" pos="-0.031412 -0.013011 0"
+                size="0.004 0.007063 0.0025" quat="-0.19509032 0 0 0.98078528"
+                rgba="0.84 0.88 0.91 1" group="1" contype="0" conaffinity="0"/>
+          <geom name="ring_10" type="box" pos="-0.024042 -0.024042 0"
+                size="0.004 0.007063 0.0025" quat="-0.38268343 0 0 0.92387953"
+                rgba="0.84 0.88 0.91 1" group="1" contype="0" conaffinity="0"/>
+          <geom name="ring_11" type="box" pos="-0.013011 -0.031412 0"
+                size="0.004 0.007063 0.0025" quat="-0.55557023 0 0 0.83146961"
+                rgba="0.84 0.88 0.91 1" group="1" contype="0" conaffinity="0"/>
+          <geom name="ring_12" type="box" pos="-0.000000 -0.034000 0"
+                size="0.004 0.007063 0.0025" quat="-0.70710678 0 0 0.70710678"
+                rgba="0.84 0.88 0.91 1" group="1" contype="0" conaffinity="0"/>
+          <geom name="ring_13" type="box" pos="0.013011 -0.031412 0"
+                size="0.004 0.007063 0.0025" quat="-0.83146961 0 0 0.55557023"
+                rgba="0.84 0.88 0.91 1" group="1" contype="0" conaffinity="0"/>
+          <geom name="ring_14" type="box" pos="0.024042 -0.024042 0"
+                size="0.004 0.007063 0.0025" quat="-0.92387953 0 0 0.38268343"
+                rgba="0.84 0.88 0.91 1" group="1" contype="0" conaffinity="0"/>
+          <geom name="ring_15" type="box" pos="0.031412 -0.013011 0"
+                size="0.004 0.007063 0.0025" quat="-0.98078528 0 0 0.19509032"
+                rgba="0.84 0.88 0.91 1" group="1" contype="0" conaffinity="0"/>
+        </body>
+        <body name="sector_0" quat="1.00000000 0 0 0.00000000">
+          <geom name="post_0" type="capsule" fromto="0.036 0 -0.051 0.033 0 -0.013"
+                size="0.0025" rgba="0.52 0.58 0.63 1" group="1" contype="0" conaffinity="0"/>
+          <body name="rocker_0" pos="0.033 0 -0.032">
+            <inertial pos="0 0 0" mass="0.01" diaginertia="0.0000002 0.0000006 0.0000006"/>
+            <joint name="rocker_hinge_0" axis="0 1 0" damping="0.002" armature="0.00002"/>
+            <geom name="rocker_bar_0" type="box" pos="0 0 0" size="0.011 0.0035 0.002"
+                  rgba="0.58 0.67 0.73 1" group="1" contype="0" conaffinity="0"/>
+            <geom name="rocker_pin_0" type="capsule" fromto="0 -0.005 0 0 0.005 0"
+                  size="0.002" rgba="0.76 0.82 0.87 1" group="1" contype="0" conaffinity="0"/>
+            <site name="upper_pin_0" pos="-0.009 0 0" size="0.001" rgba="0 0 0 0"/>
+          </body>
+          <body name="hook_0" pos="0.033 0 -0.0125">
+            <inertial pos="-0.005 0 0.010" mass="0.015" diaginertia="0.0000009 0.000001 0.0000003"/>
+            <joint name="hook_hinge_0" axis="0 -1 0" damping="0.003" armature="0.00002"/>
+            <geom name="hook_arm_0" type="box" pos="-0.004 0 0.010" size="0.002 0.0035 0.011"
+                  rgba="0.34 0.51 0.64 1" group="1" contype="0" conaffinity="0"/>
+            <geom name="hook_pin_0" type="capsule" fromto="0 -0.005 0 0 0.005 0"
+                  size="0.002" rgba="0.76 0.82 0.87 1" group="1" contype="0" conaffinity="0"/>
+            <geom name="hook_tip_0" type="box" pos="-0.011 0 0.021" size="0.0016 0.0035 0.0008"
+                  rgba="0.31 0.55 0.72 1" group="1" contype="0" conaffinity="1"
+                  friction="0.65 0.005 0.0001"/>
+            <site name="lower_pin_0" pos="-0.006 0 0.008" size="0.001" rgba="0 0 0 0"/>
+          </body>
+        </body>
+        <body name="sector_1" quat="0.50000000 0 0 0.86602540">
+          <geom name="post_1" type="capsule" fromto="0.036 0 -0.051 0.033 0 -0.013"
+                size="0.0025" rgba="0.52 0.58 0.63 1" group="1" contype="0" conaffinity="0"/>
+          <body name="rocker_1" pos="0.033 0 -0.032">
+            <inertial pos="0 0 0" mass="0.01" diaginertia="0.0000002 0.0000006 0.0000006"/>
+            <joint name="rocker_hinge_1" axis="0 1 0" damping="0.002" armature="0.00002"/>
+            <geom name="rocker_bar_1" type="box" pos="0 0 0" size="0.011 0.0035 0.002"
+                  rgba="0.58 0.67 0.73 1" group="1" contype="0" conaffinity="0"/>
+            <geom name="rocker_pin_1" type="capsule" fromto="0 -0.005 0 0 0.005 0"
+                  size="0.002" rgba="0.76 0.82 0.87 1" group="1" contype="0" conaffinity="0"/>
+            <site name="upper_pin_1" pos="-0.009 0 0" size="0.001" rgba="0 0 0 0"/>
+          </body>
+          <body name="hook_1" pos="0.033 0 -0.0125">
+            <inertial pos="-0.005 0 0.010" mass="0.015" diaginertia="0.0000009 0.000001 0.0000003"/>
+            <joint name="hook_hinge_1" axis="0 -1 0" damping="0.003" armature="0.00002"/>
+            <geom name="hook_arm_1" type="box" pos="-0.004 0 0.010" size="0.002 0.0035 0.011"
+                  rgba="0.34 0.51 0.64 1" group="1" contype="0" conaffinity="0"/>
+            <geom name="hook_pin_1" type="capsule" fromto="0 -0.005 0 0 0.005 0"
+                  size="0.002" rgba="0.76 0.82 0.87 1" group="1" contype="0" conaffinity="0"/>
+            <geom name="hook_tip_1" type="box" pos="-0.011 0 0.021" size="0.0016 0.0035 0.0008"
+                  rgba="0.31 0.55 0.72 1" group="1" contype="0" conaffinity="1"
+                  friction="0.65 0.005 0.0001"/>
+            <site name="lower_pin_1" pos="-0.006 0 0.008" size="0.001" rgba="0 0 0 0"/>
+          </body>
+        </body>
+        <body name="sector_2" quat="-0.50000000 0 0 0.86602540">
+          <geom name="post_2" type="capsule" fromto="0.036 0 -0.051 0.033 0 -0.013"
+                size="0.0025" rgba="0.52 0.58 0.63 1" group="1" contype="0" conaffinity="0"/>
+          <body name="rocker_2" pos="0.033 0 -0.032">
+            <inertial pos="0 0 0" mass="0.01" diaginertia="0.0000002 0.0000006 0.0000006"/>
+            <joint name="rocker_hinge_2" axis="0 1 0" damping="0.002" armature="0.00002"/>
+            <geom name="rocker_bar_2" type="box" pos="0 0 0" size="0.011 0.0035 0.002"
+                  rgba="0.58 0.67 0.73 1" group="1" contype="0" conaffinity="0"/>
+            <geom name="rocker_pin_2" type="capsule" fromto="0 -0.005 0 0 0.005 0"
+                  size="0.002" rgba="0.76 0.82 0.87 1" group="1" contype="0" conaffinity="0"/>
+            <site name="upper_pin_2" pos="-0.009 0 0" size="0.001" rgba="0 0 0 0"/>
+          </body>
+          <body name="hook_2" pos="0.033 0 -0.0125">
+            <inertial pos="-0.005 0 0.010" mass="0.015" diaginertia="0.0000009 0.000001 0.0000003"/>
+            <joint name="hook_hinge_2" axis="0 -1 0" damping="0.003" armature="0.00002"/>
+            <geom name="hook_arm_2" type="box" pos="-0.004 0 0.010" size="0.002 0.0035 0.011"
+                  rgba="0.34 0.51 0.64 1" group="1" contype="0" conaffinity="0"/>
+            <geom name="hook_pin_2" type="capsule" fromto="0 -0.005 0 0 0.005 0"
+                  size="0.002" rgba="0.76 0.82 0.87 1" group="1" contype="0" conaffinity="0"/>
+            <geom name="hook_tip_2" type="box" pos="-0.011 0 0.021" size="0.0016 0.0035 0.0008"
+                  rgba="0.31 0.55 0.72 1" group="1" contype="0" conaffinity="1"
+                  friction="0.65 0.005 0.0001"/>
+            <site name="lower_pin_2" pos="-0.006 0 0.008" size="0.001" rgba="0 0 0 0"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <!-- The actuator only pushes. The preloaded slide spring retracts the linkage. -->
+    <position name="press_motor" joint="press" ctrlrange="0 0.009" kp="2200"
+              forcerange="0 25"/>
+  </actuator>
+  <!-- Joint couplings approximate the transmission geometry of the three lever groups. -->
+  <equality>
+    <joint name="rocker_drive_0" joint1="rocker_hinge_0" joint2="press"
+           polycoef="0 28 0 0 0" solref="0.006 1"/>
+    <joint name="hook_drive_0" joint1="hook_hinge_0" joint2="press"
+           polycoef="0 39 0 0 0" solref="0.006 1"/>
+    <joint name="rocker_drive_1" joint1="rocker_hinge_1" joint2="press"
+           polycoef="0 28 0 0 0" solref="0.006 1"/>
+    <joint name="hook_drive_1" joint1="hook_hinge_1" joint2="press"
+           polycoef="0 39 0 0 0" solref="0.006 1"/>
+    <joint name="rocker_drive_2" joint1="rocker_hinge_2" joint2="press"
+           polycoef="0 28 0 0 0" solref="0.006 1"/>
+    <joint name="hook_drive_2" joint1="hook_hinge_2" joint2="press"
+           polycoef="0 39 0 0 0" solref="0.006 1"/>
+  </equality>
+  <!-- Tendons draw the connecting rods between the moving pins. -->
+  <tendon>
+    <spatial name="rod_0" width="0.0012" rgba="0.64 0.72 0.78 1">
+      <site site="upper_pin_0"/>
+      <site site="lower_pin_0"/>
+    </spatial>
+    <spatial name="rod_1" width="0.0012" rgba="0.64 0.72 0.78 1">
+      <site site="upper_pin_1"/>
+      <site site="lower_pin_1"/>
+    </spatial>
+    <spatial name="rod_2" width="0.0012" rgba="0.64 0.72 0.78 1">
+      <site site="upper_pin_2"/>
+      <site site="lower_pin_2"/>
+    </spatial>
+  </tendon>
+  <sensor>
+    <force name="force_ee" site="ft_frame"/>
+    <torque name="torque_ee" site="ft_frame"/>
+  </sensor>
+</mujoco>

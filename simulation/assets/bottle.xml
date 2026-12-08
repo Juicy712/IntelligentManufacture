@@ -1,0 +1,16 @@
+<mujoco model="beer_bottle">
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom name="glass_body" type="cylinder" pos="0 0 0.043" size="0.025 0.043" mass="0.19" rgba="0.24 0.12 0.035 1" friction="1.5 0.01 0.001" group="0"/>
+        <geom name="shoulder" type="ellipsoid" pos="0 0 0.083" size="0.025 0.025 0.021" mass="0.035" rgba="0.24 0.12 0.035 1" group="0"/>
+        <geom name="neck" type="cylinder" pos="0 0 0.118" size="0.012 0.026" mass="0.03" rgba="0.28 0.14 0.04 1" friction="3 0.08 0.01" condim="6" priority="1" group="0"/>
+        <geom name="label" type="cylinder" pos="0 0 0.045" size="0.0253 0.026" rgba="0.88 0.75 0.43 1" contype="0" conaffinity="0" group="1"/>
+        <site name="mouth" pos="0 0 0.145" size="0.001" rgba="0 0 0 0"/>
+      </body>
+      <site name="bottom_site" pos="0 0 0" size="0.001" rgba="0 0 0 0"/>
+      <site name="top_site" pos="0 0 0.144" size="0.001" rgba="0 0 0 0"/>
+      <site name="horizontal_radius_site" pos="0.025 0 0" size="0.001" rgba="0 0 0 0"/>
+    </body>
+  </worldbody>
+</mujoco>
