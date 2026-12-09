@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "运行第 2 项和第 4 项对照评测",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["-u", "-m", "simulation.agentic.runner"],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

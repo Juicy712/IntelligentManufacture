@@ -1,0 +1,2 @@
+# 复制为 tongji.local.toml，再将同济人工智能服务平台的 API Key 填入引号。
+TONGJI_API_KEY = ""

@@ -1,0 +1,10 @@
+[
+  {"name": "nominal_j4", "scenario": "nominal", "jitter": 0.004, "seeds": [113, 114, 115]},
+  {"name": "ood_j16", "scenario": "nominal", "jitter": 0.016, "seeds": [113, 114, 115]},
+  {"name": "ood_corner_pos18", "scenario": "nominal", "offset_xy": [0.018, 0.018], "seeds": [113]},
+  {"name": "ood_corner_neg18", "scenario": "nominal", "offset_xy": [-0.018, -0.018], "seeds": [113]},
+  {"name": "infeed_bump", "scenario": "infeed_bump", "jitter": 0.004, "bump_xy": [0.015, 0.012], "bump_step": 15, "seeds": [113, 114]},
+  {"name": "no_cap", "scenario": "no_cap", "jitter": 0.004, "seeds": [113, 114]},
+  {"name": "drain_stall", "scenario": "drain_stall", "jitter": 0.004, "seeds": [113, 114]},
+  {"name": "sticky_cap_cycle", "scenario": "sticky_cap_cycle", "jitter": 0.004, "seeds": [113, 114]}
+]

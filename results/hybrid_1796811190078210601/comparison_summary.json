@@ -1,0 +1,4970 @@
+{
+  "checkpoint": "model_epoch_317.pth",
+  "device": "cuda",
+  "renderer": "egl",
+  "planner": "DeepSeek-V4.1-Flash",
+  "modes": [
+    "dp_only",
+    "hybrid_dp_system2"
+  ],
+  "horizon": 1500,
+  "settle_steps": 10,
+  "cases": [
+    {
+      "name": "nominal_j4",
+      "scenario": "nominal",
+      "jitter": 0.004,
+      "seeds": [
+        113,
+        114,
+        115
+      ]
+    },
+    {
+      "name": "ood_j16",
+      "scenario": "nominal",
+      "jitter": 0.016,
+      "seeds": [
+        113,
+        114,
+        115
+      ]
+    },
+    {
+      "name": "ood_corner_pos18",
+      "scenario": "nominal",
+      "offset_xy": [
+        0.018,
+        0.018
+      ],
+      "seeds": [
+        113
+      ]
+    },
+    {
+      "name": "ood_corner_neg18",
+      "scenario": "nominal",
+      "offset_xy": [
+        -0.018,
+        -0.018
+      ],
+      "seeds": [
+        113
+      ]
+    },
+    {
+      "name": "infeed_bump",
+      "scenario": "infeed_bump",
+      "jitter": 0.004,
+      "bump_xy": [
+        0.015,
+        0.012
+      ],
+      "bump_step": 15,
+      "seeds": [
+        113,
+        114
+      ]
+    },
+    {
+      "name": "no_cap",
+      "scenario": "no_cap",
+      "jitter": 0.004,
+      "seeds": [
+        113,
+        114
+      ]
+    },
+    {
+      "name": "drain_stall",
+      "scenario": "drain_stall",
+      "jitter": 0.004,
+      "seeds": [
+        113,
+        114
+      ]
+    },
+    {
+      "name": "sticky_cap_cycle",
+      "scenario": "sticky_cap_cycle",
+      "jitter": 0.004,
+      "seeds": [
+        113,
+        114
+      ]
+    }
+  ],
+  "requested_episodes": 32,
+  "completed": true,
+  "episodes": [
+    {
+      "initial_bottle_xyz": [
+        -0.053435375149755535,
+        -0.13279304840088196,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07358220262425288,
+        -0.13416430300643067,
+        0.8023897020479845
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 999,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24976,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 442,
+            "first_time_s": 22.093999999998633,
+            "contact_samples": 2955,
+            "max_penetration_m": 0.00083807439806958
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 844,
+            "first_time_s": 42.1920000000056,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0009217204062437201
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "nominal_j4",
+      "seed": 113,
+      "mode": "dp_only",
+      "elapsed_s": 119.299,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.053435375149755535,
+        -0.13279304840088196,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07358220262425288,
+        -0.13416430300643067,
+        0.8023897020479845
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 999,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24976,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 442,
+            "first_time_s": 22.093999999998633,
+            "contact_samples": 2955,
+            "max_penetration_m": 0.00083807439806958
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 844,
+            "first_time_s": 42.1920000000056,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0009217204062437201
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "nominal_j4",
+      "seed": 113,
+      "mode": "hybrid_dp_system2",
+      "elapsed_s": 118.491,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.048176893803922524,
+        -0.1328627270629742,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.0746026674982177,
+        -0.13430830212022954,
+        0.8018223637901758
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 1024,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 25601,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 470,
+            "first_time_s": 23.497999999997855,
+            "contact_samples": 3547,
+            "max_penetration_m": 0.0007230651234896759
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 918,
+            "first_time_s": 45.89000000001012,
+            "contact_samples": 32,
+            "max_penetration_m": 0.000844385618071867
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "nominal_j4",
+      "seed": 114,
+      "mode": "dp_only",
+      "elapsed_s": 121.081,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.048176893803922524,
+        -0.1328627270629742,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.0746026674982177,
+        -0.13430830212022954,
+        0.8018223637901758
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 1024,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 25601,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 470,
+            "first_time_s": 23.497999999997855,
+            "contact_samples": 3547,
+            "max_penetration_m": 0.0007230651234896759
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 918,
+            "first_time_s": 45.89000000001012,
+            "contact_samples": 32,
+            "max_penetration_m": 0.000844385618071867
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "nominal_j4",
+      "seed": 114,
+      "mode": "hybrid_dp_system2",
+      "elapsed_s": 121.012,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.04838129580648976,
+        -0.12917032742827722,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07474182322782476,
+        -0.1339550867425656,
+        0.80161922423242
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 1009,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 25226,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 447,
+            "first_time_s": 22.319999999998508,
+            "contact_samples": 3496,
+            "max_penetration_m": 0.0007188158909918469
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 908,
+            "first_time_s": 45.372000000009486,
+            "contact_samples": 32,
+            "max_penetration_m": 0.0008866901899333701
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "nominal_j4",
+      "seed": 115,
+      "mode": "dp_only",
+      "elapsed_s": 119.67,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.04838129580648976,
+        -0.12917032742827722,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07474182322782476,
+        -0.1339550867425656,
+        0.80161922423242
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 1009,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 25226,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 447,
+            "first_time_s": 22.319999999998508,
+            "contact_samples": 3496,
+            "max_penetration_m": 0.0007188158909918469
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 908,
+            "first_time_s": 45.372000000009486,
+            "contact_samples": 32,
+            "max_penetration_m": 0.0008866901899333701
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "nominal_j4",
+      "seed": 115,
+      "mode": "hybrid_dp_system2",
+      "elapsed_s": 119.864,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.06374150059902213,
+        -0.14117219360352784,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.06951899601664752,
+        -0.13676426544810688,
+        0.8018788098315427
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 995,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24876,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 447,
+            "first_time_s": 22.31799999999851,
+            "contact_samples": 2770,
+            "max_penetration_m": 0.0007573701149869466
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 832,
+            "first_time_s": 41.558000000004824,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0009452110266226487
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "ood_j16",
+      "seed": 113,
+      "mode": "dp_only",
+      "elapsed_s": 118.368,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.06374150059902213,
+        -0.14117219360352784,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.06951899601664752,
+        -0.13676426544810688,
+        0.8018788098315427
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 995,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24876,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 447,
+            "first_time_s": 22.31799999999851,
+            "contact_samples": 2770,
+            "max_penetration_m": 0.0007573701149869466
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 832,
+            "first_time_s": 41.558000000004824,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0009452110266226487
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "ood_j16",
+      "seed": 113,
+      "mode": "hybrid_dp_system2",
+      "elapsed_s": 118.837,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.042707575215690075,
+        -0.14145090825189674,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07800468611309896,
+        -0.13736970408429972,
+        0.8020501223853155
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 1117,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 27926,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 435,
+            "first_time_s": 21.727999999998836,
+            "contact_samples": 4587,
+            "max_penetration_m": 0.0008262292330327209
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 1023,
+            "first_time_s": 51.132000000016525,
+            "contact_samples": 35,
+            "max_penetration_m": 0.0011866906286523578
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "ood_j16",
+      "seed": 114,
+      "mode": "dp_only",
+      "elapsed_s": 132.793,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.042707575215690075,
+        -0.14145090825189674,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.0681216066902681,
+        -0.13641194480661656,
+        0.8020187784239762
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 16,
+      "steps": 1141,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 28526,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 435,
+            "first_time_s": 21.727999999998836,
+            "contact_samples": 4587,
+            "max_penetration_m": 0.0008262292330327209
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 1005,
+            "first_time_s": 50.2140000000154,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0010337133112901145
+          },
+          {
+            "geoms": [
+              "trash_x_-1",
+              "gripper0_right_hand_collision"
+            ],
+            "first_step": 1113,
+            "first_time_s": 55.62000000002201,
+            "contact_samples": 54,
+            "max_penetration_m": 0.0001529706752914885
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [],
+      "watchdog_triggers": 1,
+      "watchdog_events": [
+        {
+          "reason": "milestone_stall",
+          "state": {
+            "step": 801,
+            "steps_remaining": 699,
+            "bottle_pos": [
+              0.0522,
+              0.0203,
+              1.048
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              102.2,
+              150.3
+            ],
+            "bottle_upright": 0.9918,
+            "arm0_hand_pos": [
+              0.0473,
+              0.0204,
+              1.1175
+            ],
+            "arm1_hand_pos": [
+              0.2301,
+              0.2299,
+              1.1298
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        }
+      ],
+      "recovery_trace": [
+        {
+          "tool": "drain_bottle",
+          "start_step": 801,
+          "end_step": 1020,
+          "status": "drained",
+          "diagnosis": "Diagnosis: Bottle is already opened and retrieved, held by arm0, but liquid_remaining is 1.0 and nothing collected. The visual policy stalled (milestone_stall). I'll use the recovery primitive to drain the bottle into the blue pool.\n\n",
+          "state": {
+            "step": 1020,
+            "steps_remaining": 480,
+            "bottle_pos": [
+              -0.1236,
+              0.1126,
+              0.9586
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -73.6,
+              242.6
+            ],
+            "bottle_upright": 0.9897,
+            "arm0_hand_pos": [
+              -0.1301,
+              0.1107,
+              1.0288
+            ],
+            "arm1_hand_pos": [
+              0.2301,
+              0.2299,
+              1.1298
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "place_in_bin",
+          "start_step": 1020,
+          "end_step": 1141,
+          "status": "placed",
+          "diagnosis": "Diagnosis: Drain succeeded \u2014 100% liquid collected, 0% remaining. Bottle is held upright by arm0. Now placing it in the green bin.\n\n",
+          "state": {
+            "step": 1141,
+            "steps_remaining": 359,
+            "bottle_pos": [
+              0.0681,
+              -0.1364,
+              0.802
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              118.1,
+              -6.4
+            ],
+            "bottle_upright": 0.9997,
+            "arm0_hand_pos": [
+              -0.0016,
+              -0.1367,
+              0.9277
+            ],
+            "arm1_hand_pos": [
+              0.2301,
+              0.2299,
+              1.1298
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": true,
+            "bin_success": true,
+            "process_success": true,
+            "last_fault_reason": "milestone_stall"
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "api_requests": 2,
+      "prompt_tokens": 2598,
+      "completion_tokens": 530,
+      "total_tokens": 3128,
+      "api_elapsed_s": 5.053976922063157,
+      "expert_exempt_collision_free": false,
+      "expert_exempt_success": false,
+      "other_contacts": [
+        {
+          "geoms": [
+            "trash_x_-1",
+            "gripper0_right_hand_collision"
+          ],
+          "first_step": 1113,
+          "first_time_s": 55.62000000002201,
+          "contact_samples": 54,
+          "max_penetration_m": 0.0001529706752914885
+        }
+      ],
+      "case": "ood_j16",
+      "seed": 114,
+      "mode": "hybrid_dp_system2",
+      "elapsed_s": 105.874,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.04352518322595904,
+        -0.12668130971310884,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07728438065159048,
+        -0.13546458241467293,
+        0.8023357644511383
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 1088,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 27201,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 469,
+            "first_time_s": 23.445999999997884,
+            "contact_samples": 3182,
+            "max_penetration_m": 0.0007830777089299897
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 981,
+            "first_time_s": 49.02600000001395,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0008704470664190334
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "ood_j16",
+      "seed": 115,
+      "mode": "dp_only",
+      "elapsed_s": 129.141,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.04352518322595904,
+        -0.12668130971310884,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07728438065159048,
+        -0.13546458241467293,
+        0.8023357644511383
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 1088,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 27201,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 469,
+            "first_time_s": 23.445999999997884,
+            "contact_samples": 3182,
+            "max_penetration_m": 0.0007830777089299897
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 981,
+            "first_time_s": 49.02600000001395,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0008704470664190334
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "ood_j16",
+      "seed": 115,
+      "mode": "hybrid_dp_system2",
+      "elapsed_s": 129.142,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.032,
+        -0.112,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        -0.030786956512155426,
+        -0.11128934880165943,
+        0.799328711070099
+      ],
+      "process_success": false,
+      "fixture_loaded": false,
+      "opened": false,
+      "retrieved": false,
+      "liquid_recovery_success": false,
+      "collected": 0.0,
+      "remaining": 1.0,
+      "spilled": 0.0,
+      "bin_success": false,
+      "bin_stable_steps": 0,
+      "steps": 1500,
+      "collisions": {
+        "collision_free": true,
+        "physics_samples": 37501,
+        "pairs": []
+      },
+      "collision_free": true,
+      "success": false,
+      "termination_reason": "step_budget",
+      "planner_error": null,
+      "fault_events": [],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": false,
+      "other_contacts": [],
+      "case": "ood_corner_pos18",
+      "seed": 113,
+      "mode": "dp_only",
+      "elapsed_s": 177.146,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.032,
+        -0.112,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.06806537802493577,
+        -0.13643119526710532,
+        0.801677820965973
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 21,
+      "steps": 1283,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 32076,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 800,
+            "first_time_s": 39.988000000002906,
+            "contact_samples": 2683,
+            "max_penetration_m": 0.0007597289895049874
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 1147,
+            "first_time_s": 57.31400000002408,
+            "contact_samples": 33,
+            "max_penetration_m": 0.000923476145404169
+          },
+          {
+            "geoms": [
+              "trash_x_-1",
+              "gripper0_right_hand_collision"
+            ],
+            "first_step": 1255,
+            "first_time_s": 62.72400000003069,
+            "contact_samples": 58,
+            "max_penetration_m": 0.00015217594550098127
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [],
+      "watchdog_triggers": 1,
+      "watchdog_events": [
+        {
+          "reason": "milestone_stall",
+          "state": {
+            "step": 192,
+            "steps_remaining": 1308,
+            "bottle_pos": [
+              -0.0309,
+              -0.1112,
+              0.7993
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              19.1,
+              18.8
+            ],
+            "bottle_upright": 1.0,
+            "arm0_hand_pos": [
+              -0.0335,
+              -0.124,
+              0.9321
+            ],
+            "arm1_hand_pos": [
+              0.2297,
+              0.2301,
+              1.1303
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": false,
+            "fixture_locked": false,
+            "opened": false,
+            "cap_held": false,
+            "bottle_retrieved": false,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        }
+      ],
+      "recovery_trace": [
+        {
+          "tool": "load_bottle_to_fixture",
+          "start_step": 192,
+          "end_step": 389,
+          "status": "loaded",
+          "diagnosis": "Diagnosis: Visual policy stalled with the bottle still upright at the infeed, fixture empty and unlocked, cap closed, and 100% liquid remaining. I'll recover using primitives: seat the bottle in the fixture first.\n\n",
+          "state": {
+            "step": 389,
+            "steps_remaining": 1111,
+            "bottle_pos": [
+              0.0271,
+              0.0261,
+              0.8228
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              77.1,
+              156.1
+            ],
+            "bottle_upright": 0.9966,
+            "arm0_hand_pos": [
+              0.0172,
+              0.0176,
+              0.9522
+            ],
+            "arm1_hand_pos": [
+              0.2297,
+              0.2301,
+              1.1303
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": true,
+            "opened": false,
+            "cap_held": false,
+            "bottle_retrieved": false,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "uncap_bottle",
+          "start_step": 389,
+          "end_step": 696,
+          "status": "opened",
+          "diagnosis": "Diagnosis: Bottle seated and fixture locked. Now attempting to open the cap.\n\n",
+          "state": {
+            "step": 696,
+            "steps_remaining": 804,
+            "bottle_pos": [
+              0.027,
+              0.0261,
+              0.8228
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              77.0,
+              156.1
+            ],
+            "bottle_upright": 0.9966,
+            "arm0_hand_pos": [
+              -0.1996,
+              -0.2038,
+              1.1002
+            ],
+            "arm1_hand_pos": [
+              0.231,
+              0.2296,
+              1.1291
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": true,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": false,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "side_grasp_bottle",
+          "start_step": 696,
+          "end_step": 944,
+          "status": "retrieved",
+          "diagnosis": "Diagnosis: Cap opened successfully. Now side-grasping the bottle to lift it out of the fixture for draining.\n\n\n\n",
+          "state": {
+            "step": 944,
+            "steps_remaining": 556,
+            "bottle_pos": [
+              0.0335,
+              0.0279,
+              1.0486
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              83.5,
+              157.9
+            ],
+            "bottle_upright": 0.9953,
+            "arm0_hand_pos": [
+              0.0307,
+              0.0272,
+              1.1185
+            ],
+            "arm1_hand_pos": [
+              0.2309,
+              0.2297,
+              1.1292
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "drain_bottle",
+          "start_step": 944,
+          "end_step": 1162,
+          "status": "drained",
+          "diagnosis": "Diagnosis: Bottle retrieved and held upright with 100% liquid. Draining into the blue pool now.\n\n",
+          "state": {
+            "step": 1162,
+            "steps_remaining": 338,
+            "bottle_pos": [
+              -0.1256,
+              0.1129,
+              0.9586
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -75.6,
+              242.9
+            ],
+            "bottle_upright": 0.9915,
+            "arm0_hand_pos": [
+              -0.1312,
+              0.1099,
+              1.0292
+            ],
+            "arm1_hand_pos": [
+              0.2309,
+              0.2297,
+              1.1292
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "place_in_bin",
+          "start_step": 1162,
+          "end_step": 1283,
+          "status": "placed",
+          "diagnosis": "Diagnosis: Full drain achieved \u2014 100% liquid collected, 0% remaining. Placing the bottle in the green bin.\n\n",
+          "state": {
+            "step": 1283,
+            "steps_remaining": 217,
+            "bottle_pos": [
+              0.0681,
+              -0.1364,
+              0.8017
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              118.1,
+              -6.4
+            ],
+            "bottle_upright": 0.9999,
+            "arm0_hand_pos": [
+              -0.0008,
+              -0.1378,
+              0.9279
+            ],
+            "arm1_hand_pos": [
+              0.2309,
+              0.2298,
+              1.1292
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": true,
+            "bin_success": true,
+            "process_success": true,
+            "last_fault_reason": "milestone_stall"
+          }
+        }
+      ],
+      "llm_calls": 5,
+      "api_requests": 5,
+      "prompt_tokens": 8694,
+      "completion_tokens": 404,
+      "total_tokens": 9098,
+      "api_elapsed_s": 4.924639603821561,
+      "expert_exempt_collision_free": false,
+      "expert_exempt_success": false,
+      "other_contacts": [
+        {
+          "geoms": [
+            "trash_x_-1",
+            "gripper0_right_hand_collision"
+          ],
+          "first_step": 1255,
+          "first_time_s": 62.72400000003069,
+          "contact_samples": 58,
+          "max_penetration_m": 0.00015217594550098127
+        }
+      ],
+      "case": "ood_corner_pos18",
+      "seed": 113,
+      "mode": "hybrid_dp_system2",
+      "elapsed_s": 43.79,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.068,
+        -0.148,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        -0.01826698272198061,
+        0.00045494225231846485,
+        0.9535233321883679
+      ],
+      "process_success": false,
+      "fixture_loaded": false,
+      "opened": false,
+      "retrieved": false,
+      "liquid_recovery_success": false,
+      "collected": 0.0,
+      "remaining": 1.0,
+      "spilled": 0.0,
+      "bin_success": false,
+      "bin_stable_steps": 0,
+      "steps": 1500,
+      "collisions": {
+        "collision_free": true,
+        "physics_samples": 37501,
+        "pairs": []
+      },
+      "collision_free": true,
+      "success": false,
+      "termination_reason": "step_budget",
+      "planner_error": null,
+      "fault_events": [],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": false,
+      "other_contacts": [],
+      "case": "ood_corner_neg18",
+      "seed": 113,
+      "mode": "dp_only",
+      "elapsed_s": 177.704,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.068,
+        -0.148,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.06875133088837732,
+        -0.1359341291113388,
+        0.8017164479521495
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 21,
+      "steps": 1239,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 30976,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 751,
+            "first_time_s": 37.5299999999999,
+            "contact_samples": 2849,
+            "max_penetration_m": 0.0008416922994461018
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 1103,
+            "first_time_s": 55.11000000002139,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0008831640389972417
+          },
+          {
+            "geoms": [
+              "trash_x_-1",
+              "gripper0_right_hand_collision"
+            ],
+            "first_step": 1211,
+            "first_time_s": 60.54000000002802,
+            "contact_samples": 49,
+            "max_penetration_m": 0.00012227218077808286
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [],
+      "watchdog_triggers": 1,
+      "watchdog_events": [
+        {
+          "reason": "milestone_stall",
+          "state": {
+            "step": 260,
+            "steps_remaining": 1240,
+            "bottle_pos": [
+              -0.005,
+              0.0128,
+              0.9275
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              45.0,
+              142.8
+            ],
+            "bottle_upright": 0.9876,
+            "arm0_hand_pos": [
+              -0.0148,
+              0.0151,
+              1.0599
+            ],
+            "arm1_hand_pos": [
+              0.2299,
+              0.2301,
+              1.1301
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": false,
+            "fixture_locked": false,
+            "opened": false,
+            "cap_held": false,
+            "bottle_retrieved": false,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        }
+      ],
+      "recovery_trace": [
+        {
+          "tool": "load_bottle_to_fixture",
+          "start_step": 260,
+          "end_step": 338,
+          "status": "loaded",
+          "diagnosis": "Diagnosis: Visual policy stalled with the bottle still held by arm0, not yet seated in the fixture and unopened. I'll use recovery primitives: seat the bottle in the fixture first.\n\n",
+          "state": {
+            "step": 338,
+            "steps_remaining": 1162,
+            "bottle_pos": [
+              0.0263,
+              0.0281,
+              0.822
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              76.3,
+              158.1
+            ],
+            "bottle_upright": 0.9979,
+            "arm0_hand_pos": [
+              0.0221,
+              0.0312,
+              0.9494
+            ],
+            "arm1_hand_pos": [
+              0.2299,
+              0.2301,
+              1.1301
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": true,
+            "opened": false,
+            "cap_held": false,
+            "bottle_retrieved": false,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "uncap_bottle",
+          "start_step": 338,
+          "end_step": 647,
+          "status": "opened",
+          "diagnosis": "Diagnosis: Bottle seated and fixture locked. Proceeding to uncap.\n\n",
+          "state": {
+            "step": 647,
+            "steps_remaining": 853,
+            "bottle_pos": [
+              0.0262,
+              0.028,
+              0.822
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              76.2,
+              158.0
+            ],
+            "bottle_upright": 0.9981,
+            "arm0_hand_pos": [
+              -0.1996,
+              -0.2038,
+              1.1002
+            ],
+            "arm1_hand_pos": [
+              0.2309,
+              0.2296,
+              1.1292
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": true,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": false,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "side_grasp_bottle",
+          "start_step": 647,
+          "end_step": 900,
+          "status": "retrieved",
+          "diagnosis": "Diagnosis: Cap removed successfully. Now side-grasping the opened bottle to lift it from the fixture for draining.\n\n\n\n",
+          "state": {
+            "step": 900,
+            "steps_remaining": 600,
+            "bottle_pos": [
+              0.0333,
+              0.0299,
+              1.0485
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              83.3,
+              159.9
+            ],
+            "bottle_upright": 0.9965,
+            "arm0_hand_pos": [
+              0.0294,
+              0.0294,
+              1.1186
+            ],
+            "arm1_hand_pos": [
+              0.2308,
+              0.2297,
+              1.1293
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "drain_bottle",
+          "start_step": 900,
+          "end_step": 1118,
+          "status": "drained",
+          "diagnosis": "Diagnosis: Bottle retrieved and held, full liquid. Draining into the blue pool.\n\n",
+          "state": {
+            "step": 1118,
+            "steps_remaining": 382,
+            "bottle_pos": [
+              -0.1272,
+              0.1125,
+              0.9585
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -77.2,
+              242.5
+            ],
+            "bottle_upright": 0.9931,
+            "arm0_hand_pos": [
+              -0.134,
+              0.1096,
+              1.0292
+            ],
+            "arm1_hand_pos": [
+              0.2308,
+              0.2298,
+              1.1293
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "place_in_bin",
+          "start_step": 1118,
+          "end_step": 1239,
+          "status": "placed",
+          "diagnosis": "Diagnosis: Full 100% liquid recovery achieved, bottle empty. Placing the bottle in the green bin.\n\n",
+          "state": {
+            "step": 1239,
+            "steps_remaining": 261,
+            "bottle_pos": [
+              0.0688,
+              -0.1359,
+              0.8017
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              118.8,
+              -5.9
+            ],
+            "bottle_upright": 0.9999,
+            "arm0_hand_pos": [
+              -0.002,
+              -0.1376,
+              0.928
+            ],
+            "arm1_hand_pos": [
+              0.2309,
+              0.2298,
+              1.1293
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": true,
+            "bin_success": true,
+            "process_success": true,
+            "last_fault_reason": "milestone_stall"
+          }
+        }
+      ],
+      "llm_calls": 5,
+      "api_requests": 5,
+      "prompt_tokens": 8667,
+      "completion_tokens": 357,
+      "total_tokens": 9024,
+      "api_elapsed_s": 25.1890058175195,
+      "expert_exempt_collision_free": false,
+      "expert_exempt_success": false,
+      "other_contacts": [
+        {
+          "geoms": [
+            "trash_x_-1",
+            "gripper0_right_hand_collision"
+          ],
+          "first_step": 1211,
+          "first_time_s": 60.54000000002802,
+          "contact_samples": 49,
+          "max_penetration_m": 0.00012227218077808286
+        }
+      ],
+      "case": "ood_corner_neg18",
+      "seed": 113,
+      "mode": "hybrid_dp_system2",
+      "elapsed_s": 71.129,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.053435375149755535,
+        -0.13279304840088196,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07383176642672629,
+        -0.13392836736820765,
+        0.8015739694820686
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 1120,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 28001,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 456,
+            "first_time_s": 22.795999999998244,
+            "contact_samples": 3017,
+            "max_penetration_m": 0.0007755399947883522
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 1016,
+            "first_time_s": 50.7860000000161,
+            "contact_samples": 32,
+            "max_penetration_m": 0.0008411295881575187
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [
+        {
+          "step": 15,
+          "event": "infeed_bump",
+          "delta_xy": [
+            0.015,
+            0.012
+          ]
+        }
+      ],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "infeed_bump",
+      "seed": 113,
+      "mode": "dp_only",
+      "elapsed_s": 131.386,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.053435375149755535,
+        -0.13279304840088196,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07069187703162315,
+        -0.1224266937150394,
+        0.9923094387511068
+      ],
+      "process_success": false,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": false,
+      "bin_stable_steps": 0,
+      "steps": 1456,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 36401,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 456,
+            "first_time_s": 22.795999999998244,
+            "contact_samples": 3017,
+            "max_penetration_m": 0.0007755399947883522
+          },
+          {
+            "geoms": [
+              "trash_x_-1",
+              "gripper0_right_hand_collision"
+            ],
+            "first_step": 987,
+            "first_time_s": 49.30600000001429,
+            "contact_samples": 1101,
+            "max_penetration_m": 0.0008753151944548287
+          },
+          {
+            "geoms": [
+              "table_collision",
+              "gripper0_right_hand_collision"
+            ],
+            "first_step": 1033,
+            "first_time_s": 51.61000000001711,
+            "contact_samples": 25,
+            "max_penetration_m": 0.0050490276768166975
+          },
+          {
+            "geoms": [
+              "table_collision",
+              "robot0_link7_collision"
+            ],
+            "first_step": 1033,
+            "first_time_s": 51.62000000001712,
+            "contact_samples": 61,
+            "max_penetration_m": 0.002232337064311807
+          },
+          {
+            "geoms": [
+              "table_collision",
+              "robot0_link6_collision"
+            ],
+            "first_step": 1036,
+            "first_time_s": 51.75600000001729,
+            "contact_samples": 5937,
+            "max_penetration_m": 0.0024498707011230136
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 1041,
+            "first_time_s": 52.024000000017615,
+            "contact_samples": 332,
+            "max_penetration_m": 0.0012274157450466309
+          },
+          {
+            "geoms": [
+              "robot0_link5_collision",
+              "bottle_glass_body"
+            ],
+            "first_step": 1149,
+            "first_time_s": 57.41800000002421,
+            "contact_samples": 1334,
+            "max_penetration_m": 0.008271194975672684
+          },
+          {
+            "geoms": [
+              "robot0_link5_collision",
+              "gripper0_right_hand_collision"
+            ],
+            "first_step": 1150,
+            "first_time_s": 57.45000000002425,
+            "contact_samples": 3366,
+            "max_penetration_m": 0.0013118173667890734
+          },
+          {
+            "geoms": [
+              "robot0_link5_collision",
+              "robot0_link7_collision"
+            ],
+            "first_step": 1150,
+            "first_time_s": 57.45200000002425,
+            "contact_samples": 43,
+            "max_penetration_m": 0.00044010422854351346
+          },
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link6_collision"
+            ],
+            "first_step": 1203,
+            "first_time_s": 60.12200000002751,
+            "contact_samples": 4398,
+            "max_penetration_m": 0.0034026357568446657
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "repeated_tool_without_progress",
+      "planner_error": null,
+      "fault_events": [
+        {
+          "step": 15,
+          "event": "infeed_bump",
+          "delta_xy": [
+            0.015,
+            0.012
+          ]
+        }
+      ],
+      "watchdog_triggers": 2,
+      "watchdog_events": [
+        {
+          "reason": "milestone_stall",
+          "state": {
+            "step": 926,
+            "steps_remaining": 574,
+            "bottle_pos": [
+              -0.113,
+              -0.0462,
+              1.1907
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -63.0,
+              83.8
+            ],
+            "bottle_upright": -0.5953,
+            "arm0_hand_pos": [
+              -0.1314,
+              0.0067,
+              1.1488
+            ],
+            "arm1_hand_pos": [
+              0.2303,
+              0.2299,
+              1.1298
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "reason": "horizon_guard",
+          "state": {
+            "step": 1320,
+            "steps_remaining": 180,
+            "bottle_pos": [
+              -0.0611,
+              -0.1387,
+              1.0004
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -11.1,
+              -8.7
+            ],
+            "bottle_upright": 0.1825,
+            "arm0_hand_pos": [
+              -0.0668,
+              -0.0707,
+              1.0161
+            ],
+            "arm1_hand_pos": [
+              0.2299,
+              0.2301,
+              1.1301
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "horizon_guard"
+          }
+        }
+      ],
+      "recovery_trace": [
+        {
+          "tool": "place_in_bin",
+          "start_step": 926,
+          "end_step": 1056,
+          "status": "bin_alignment_failed",
+          "diagnosis": "Diagnosis: Liquid fully recovered (100%, remaining 0.0), bottle is open and retrieved, and arm0 is holding it. The only remaining milestone is placing the bottle stably in the green bin. Proceeding to place.\n\n",
+          "state": {
+            "step": 1056,
+            "steps_remaining": 444,
+            "bottle_pos": [
+              -0.1711,
+              -0.1458,
+              1.0483
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -121.1,
+              -15.8
+            ],
+            "bottle_upright": -0.5298,
+            "arm0_hand_pos": [
+              -0.1501,
+              -0.0911,
+              1.0119
+            ],
+            "arm1_hand_pos": [
+              0.2303,
+              0.2299,
+              1.1298
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "place_in_bin",
+          "start_step": 1056,
+          "end_step": 1199,
+          "status": "bin_alignment_failed",
+          "diagnosis": "Diagnosis: Placement failed with bin alignment error; bottle still held by arm0 with full liquid recovery. Retrying placement to correct alignment.\n\n",
+          "state": {
+            "step": 1199,
+            "steps_remaining": 301,
+            "bottle_pos": [
+              -0.1033,
+              -0.1385,
+              1.0912
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -53.3,
+              -8.5
+            ],
+            "bottle_upright": -0.3614,
+            "arm0_hand_pos": [
+              -0.0715,
+              -0.0814,
+              1.0686
+            ],
+            "arm1_hand_pos": [
+              0.2303,
+              0.2299,
+              1.1298
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "load_bottle_to_fixture",
+          "start_step": 1199,
+          "end_step": 1199,
+          "status": "already_loaded",
+          "diagnosis": "Diagnosis: Two consecutive bin-alignment failures with the bottle held at a tilt (upright \u2248 -0.36). Repeating place_in_bin won't help. I'll re-seat the bottle in the fixture to straighten its orientation, then re-grasp and place.\n\n\n\n",
+          "state": {
+            "step": 1199,
+            "steps_remaining": 301,
+            "bottle_pos": [
+              -0.1033,
+              -0.1385,
+              1.0912
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -53.3,
+              -8.5
+            ],
+            "bottle_upright": -0.3614,
+            "arm0_hand_pos": [
+              -0.0715,
+              -0.0814,
+              1.0686
+            ],
+            "arm1_hand_pos": [
+              0.2303,
+              0.2299,
+              1.1298
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "side_grasp_bottle",
+          "start_step": 1199,
+          "end_step": 1199,
+          "status": "already_holding",
+          "diagnosis": "Diagnosis: Bottle is already seated in the fixture but held at a tilt. I'll re-grasp it cleanly with a side grasp to correct orientation before placing.\n\n",
+          "state": {
+            "step": 1199,
+            "steps_remaining": 301,
+            "bottle_pos": [
+              -0.1033,
+              -0.1385,
+              1.0912
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -53.3,
+              -8.5
+            ],
+            "bottle_upright": -0.3614,
+            "arm0_hand_pos": [
+              -0.0715,
+              -0.0814,
+              1.0686
+            ],
+            "arm1_hand_pos": [
+              0.2303,
+              0.2299,
+              1.1298
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "run_dp_policy",
+          "start_step": 1199,
+          "end_step": 1320,
+          "status": "horizon_guard",
+          "diagnosis": "Diagnosis: Primitives can't correct the tilted grasp; bottle is open, fully drained, and held. This state supports resuming the visual policy to complete the final bin placement. Running DP with a limited step budget.\n\n\n\n",
+          "state": {
+            "step": 1320,
+            "steps_remaining": 180,
+            "bottle_pos": [
+              -0.0611,
+              -0.1387,
+              1.0004
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -11.1,
+              -8.7
+            ],
+            "bottle_upright": 0.1825,
+            "arm0_hand_pos": [
+              -0.0668,
+              -0.0707,
+              1.0161
+            ],
+            "arm1_hand_pos": [
+              0.2299,
+              0.2301,
+              1.1301
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "horizon_guard"
+          }
+        },
+        {
+          "tool": "place_in_bin",
+          "start_step": 1320,
+          "end_step": 1456,
+          "status": "bin_alignment_failed",
+          "diagnosis": "Diagnosis: DP improved bottle orientation (upright now +0.18, was -0.36) and centered it near the infeed. The bottle is now more upright and better aligned \u2014 retrying placement.\n\n",
+          "state": {
+            "step": 1456,
+            "steps_remaining": 44,
+            "bottle_pos": [
+              0.0707,
+              -0.1224,
+              0.9923
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              120.7,
+              7.6
+            ],
+            "bottle_upright": 0.1589,
+            "arm0_hand_pos": [
+              0.0609,
+              -0.0545,
+              1.0061
+            ],
+            "arm1_hand_pos": [
+              0.2299,
+              0.2301,
+              1.1301
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "horizon_guard"
+          }
+        }
+      ],
+      "llm_calls": 6,
+      "api_requests": 6,
+      "prompt_tokens": 11592,
+      "completion_tokens": 1548,
+      "total_tokens": 13140,
+      "api_elapsed_s": 16.47568376502022,
+      "expert_exempt_collision_free": false,
+      "expert_exempt_success": false,
+      "other_contacts": [
+        {
+          "geoms": [
+            "trash_x_-1",
+            "gripper0_right_hand_collision"
+          ],
+          "first_step": 987,
+          "first_time_s": 49.30600000001429,
+          "contact_samples": 1101,
+          "max_penetration_m": 0.0008753151944548287
+        },
+        {
+          "geoms": [
+            "table_collision",
+            "gripper0_right_hand_collision"
+          ],
+          "first_step": 1033,
+          "first_time_s": 51.61000000001711,
+          "contact_samples": 25,
+          "max_penetration_m": 0.0050490276768166975
+        },
+        {
+          "geoms": [
+            "table_collision",
+            "robot0_link7_collision"
+          ],
+          "first_step": 1033,
+          "first_time_s": 51.62000000001712,
+          "contact_samples": 61,
+          "max_penetration_m": 0.002232337064311807
+        },
+        {
+          "geoms": [
+            "table_collision",
+            "robot0_link6_collision"
+          ],
+          "first_step": 1036,
+          "first_time_s": 51.75600000001729,
+          "contact_samples": 5937,
+          "max_penetration_m": 0.0024498707011230136
+        },
+        {
+          "geoms": [
+            "robot0_link5_collision",
+            "bottle_glass_body"
+          ],
+          "first_step": 1149,
+          "first_time_s": 57.41800000002421,
+          "contact_samples": 1334,
+          "max_penetration_m": 0.008271194975672684
+        },
+        {
+          "geoms": [
+            "robot0_link5_collision",
+            "gripper0_right_hand_collision"
+          ],
+          "first_step": 1150,
+          "first_time_s": 57.45000000002425,
+          "contact_samples": 3366,
+          "max_penetration_m": 0.0013118173667890734
+        },
+        {
+          "geoms": [
+            "robot0_link5_collision",
+            "robot0_link7_collision"
+          ],
+          "first_step": 1150,
+          "first_time_s": 57.45200000002425,
+          "contact_samples": 43,
+          "max_penetration_m": 0.00044010422854351346
+        },
+        {
+          "geoms": [
+            "drain_y_-1",
+            "robot0_link6_collision"
+          ],
+          "first_step": 1203,
+          "first_time_s": 60.12200000002751,
+          "contact_samples": 4398,
+          "max_penetration_m": 0.0034026357568446657
+        }
+      ],
+      "case": "infeed_bump",
+      "seed": 113,
+      "mode": "hybrid_dp_system2",
+      "elapsed_s": 145.636,
+      "video": "infeed_bump/hybrid_dp_system2/seed113.mp4"
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.048176893803922524,
+        -0.1328627270629742,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        -0.025828435327393196,
+        -0.11631832574984863,
+        0.7993228460982151
+      ],
+      "process_success": false,
+      "fixture_loaded": false,
+      "opened": false,
+      "retrieved": false,
+      "liquid_recovery_success": false,
+      "collected": 0.0,
+      "remaining": 1.0,
+      "spilled": 0.0,
+      "bin_success": false,
+      "bin_stable_steps": 0,
+      "steps": 1500,
+      "collisions": {
+        "collision_free": true,
+        "physics_samples": 37501,
+        "pairs": []
+      },
+      "collision_free": true,
+      "success": false,
+      "termination_reason": "step_budget",
+      "planner_error": null,
+      "fault_events": [
+        {
+          "step": 15,
+          "event": "infeed_bump",
+          "delta_xy": [
+            0.015,
+            0.012
+          ]
+        }
+      ],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": false,
+      "other_contacts": [],
+      "case": "infeed_bump",
+      "seed": 114,
+      "mode": "dp_only",
+      "elapsed_s": 173.86,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.048176893803922524,
+        -0.1328627270629742,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.06889057081059975,
+        -0.136026166935987,
+        0.8017178704745849
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 20,
+      "steps": 1317,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 32926,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 834,
+            "first_time_s": 41.68800000000498,
+            "contact_samples": 2691,
+            "max_penetration_m": 0.0008565978739828618
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 1181,
+            "first_time_s": 59.01400000002616,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0009300617424151669
+          },
+          {
+            "geoms": [
+              "trash_x_-1",
+              "gripper0_right_hand_collision"
+            ],
+            "first_step": 1289,
+            "first_time_s": 64.42400000003126,
+            "contact_samples": 57,
+            "max_penetration_m": 0.00016174341725178163
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [
+        {
+          "step": 15,
+          "event": "infeed_bump",
+          "delta_xy": [
+            0.015,
+            0.012
+          ]
+        }
+      ],
+      "watchdog_triggers": 1,
+      "watchdog_events": [
+        {
+          "reason": "milestone_stall",
+          "state": {
+            "step": 226,
+            "steps_remaining": 1274,
+            "bottle_pos": [
+              -0.0258,
+              -0.1163,
+              0.7993
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              24.2,
+              13.7
+            ],
+            "bottle_upright": 1.0,
+            "arm0_hand_pos": [
+              -0.0319,
+              -0.127,
+              0.9316
+            ],
+            "arm1_hand_pos": [
+              0.2297,
+              0.2301,
+              1.1302
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": false,
+            "fixture_locked": false,
+            "opened": false,
+            "cap_held": false,
+            "bottle_retrieved": false,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        }
+      ],
+      "recovery_trace": [
+        {
+          "tool": "load_bottle_to_fixture",
+          "start_step": 226,
+          "end_step": 422,
+          "status": "loaded",
+          "diagnosis": "Diagnosis: Visual policy stalled at milestone. Bottle is upright but not in fixture, not opened, no liquid collected. I'll use recovery primitives: seat the bottle in the fixture first.\n\n",
+          "state": {
+            "step": 422,
+            "steps_remaining": 1078,
+            "bottle_pos": [
+              0.0269,
+              0.0261,
+              0.8226
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              76.9,
+              156.1
+            ],
+            "bottle_upright": 0.997,
+            "arm0_hand_pos": [
+              0.0184,
+              0.0176,
+              0.9522
+            ],
+            "arm1_hand_pos": [
+              0.2297,
+              0.2301,
+              1.1302
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": true,
+            "opened": false,
+            "cap_held": false,
+            "bottle_retrieved": false,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "uncap_bottle",
+          "start_step": 422,
+          "end_step": 730,
+          "status": "opened",
+          "diagnosis": "Diagnosis: Bottle seated and fixture locked. Proceeding to open the cap.\n\n",
+          "state": {
+            "step": 730,
+            "steps_remaining": 770,
+            "bottle_pos": [
+              0.0269,
+              0.0261,
+              0.8226
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              76.9,
+              156.1
+            ],
+            "bottle_upright": 0.997,
+            "arm0_hand_pos": [
+              -0.1996,
+              -0.2038,
+              1.1002
+            ],
+            "arm1_hand_pos": [
+              0.231,
+              0.2296,
+              1.1291
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": true,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": false,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "side_grasp_bottle",
+          "start_step": 730,
+          "end_step": 978,
+          "status": "retrieved",
+          "diagnosis": "Diagnosis: Cap opened successfully. Now grasping the bottle to lift it out of the fixture for draining.\n\n\n\n",
+          "state": {
+            "step": 978,
+            "steps_remaining": 522,
+            "bottle_pos": [
+              0.0334,
+              0.028,
+              1.0488
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              83.4,
+              158.0
+            ],
+            "bottle_upright": 0.9949,
+            "arm0_hand_pos": [
+              0.0302,
+              0.0272,
+              1.1185
+            ],
+            "arm1_hand_pos": [
+              0.2309,
+              0.2297,
+              1.1292
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "drain_bottle",
+          "start_step": 978,
+          "end_step": 1196,
+          "status": "drained",
+          "diagnosis": "Diagnosis: Bottle retrieved and held by arm 0. Draining into the blue pool now.\n\n",
+          "state": {
+            "step": 1196,
+            "steps_remaining": 304,
+            "bottle_pos": [
+              -0.1249,
+              0.113,
+              0.9587
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -74.9,
+              243.0
+            ],
+            "bottle_upright": 0.9908,
+            "arm0_hand_pos": [
+              -0.131,
+              0.11,
+              1.0291
+            ],
+            "arm1_hand_pos": [
+              0.2309,
+              0.2297,
+              1.1292
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "place_in_bin",
+          "start_step": 1196,
+          "end_step": 1317,
+          "status": "placed",
+          "diagnosis": "Diagnosis: Full drain achieved (100% collected, 0% remaining). Placing the bottle in the green bin.\n\n",
+          "state": {
+            "step": 1317,
+            "steps_remaining": 183,
+            "bottle_pos": [
+              0.0689,
+              -0.136,
+              0.8017
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              118.9,
+              -6.0
+            ],
+            "bottle_upright": 0.9999,
+            "arm0_hand_pos": [
+              -0.0012,
+              -0.1378,
+              0.9278
+            ],
+            "arm1_hand_pos": [
+              0.2309,
+              0.2298,
+              1.1292
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": true,
+            "bin_success": true,
+            "process_success": true,
+            "last_fault_reason": "milestone_stall"
+          }
+        }
+      ],
+      "llm_calls": 5,
+      "api_requests": 5,
+      "prompt_tokens": 8653,
+      "completion_tokens": 501,
+      "total_tokens": 9154,
+      "api_elapsed_s": 4.6667164489626884,
+      "expert_exempt_collision_free": false,
+      "expert_exempt_success": false,
+      "other_contacts": [
+        {
+          "geoms": [
+            "trash_x_-1",
+            "gripper0_right_hand_collision"
+          ],
+          "first_step": 1289,
+          "first_time_s": 64.42400000003126,
+          "contact_samples": 57,
+          "max_penetration_m": 0.00016174341725178163
+        }
+      ],
+      "case": "infeed_bump",
+      "seed": 114,
+      "mode": "hybrid_dp_system2",
+      "elapsed_s": 47.544,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.053435375149755535,
+        -0.13279304840088196,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.02763262676734309,
+        0.02656055582906235,
+        0.8230548457306135
+      ],
+      "process_success": false,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": false,
+      "liquid_recovery_success": false,
+      "collected": 0.0,
+      "remaining": 1.0,
+      "spilled": 0.0,
+      "bin_success": false,
+      "bin_stable_steps": 0,
+      "steps": 1500,
+      "collisions": {
+        "collision_free": true,
+        "physics_samples": 37501,
+        "pairs": []
+      },
+      "collision_free": true,
+      "success": false,
+      "termination_reason": "step_budget",
+      "planner_error": null,
+      "fault_events": [
+        {
+          "step": 0,
+          "event": "no_cap_incoming"
+        }
+      ],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": false,
+      "other_contacts": [],
+      "case": "no_cap",
+      "seed": 113,
+      "mode": "dp_only",
+      "elapsed_s": 173.961,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.053435375149755535,
+        -0.13279304840088196,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.06839582695334398,
+        -0.1361132131534863,
+        0.8016960459589384
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 20,
+      "steps": 1143,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 28576,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 661,
+            "first_time_s": 33.039999999994414,
+            "contact_samples": 2648,
+            "max_penetration_m": 0.0008042686491512009
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 1007,
+            "first_time_s": 50.314000000015525,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0008413136735287985
+          },
+          {
+            "geoms": [
+              "trash_x_-1",
+              "gripper0_right_hand_collision"
+            ],
+            "first_step": 1115,
+            "first_time_s": 55.72600000002214,
+            "contact_samples": 53,
+            "max_penetration_m": 0.0001493887241965448
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [
+        {
+          "step": 0,
+          "event": "no_cap_incoming"
+        }
+      ],
+      "watchdog_triggers": 1,
+      "watchdog_events": [
+        {
+          "reason": "milestone_stall",
+          "state": {
+            "step": 476,
+            "steps_remaining": 1024,
+            "bottle_pos": [
+              0.0276,
+              0.0266,
+              0.8231
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              77.6,
+              156.6
+            ],
+            "bottle_upright": 0.9953,
+            "arm0_hand_pos": [
+              -0.1961,
+              -0.1992,
+              1.0977
+            ],
+            "arm1_hand_pos": [
+              0.0093,
+              0.0158,
+              1.0343
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": true,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": false,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        }
+      ],
+      "recovery_trace": [
+        {
+          "tool": "side_grasp_bottle",
+          "start_step": 476,
+          "end_step": 804,
+          "status": "retrieved",
+          "diagnosis": "Diagnosis: Bottle is seated in the locked fixture and already opened, but the visual policy stalled (milestone_stall) with full liquid remaining. I'll switch to recovery primitives: side-grasp the opened bottle to lift it out of the fixture.\n\n",
+          "state": {
+            "step": 804,
+            "steps_remaining": 696,
+            "bottle_pos": [
+              0.034,
+              0.0284,
+              1.0487
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              84.0,
+              158.4
+            ],
+            "bottle_upright": 0.9947,
+            "arm0_hand_pos": [
+              0.0307,
+              0.0278,
+              1.1185
+            ],
+            "arm1_hand_pos": [
+              0.2302,
+              0.23,
+              1.1298
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "drain_bottle",
+          "start_step": 804,
+          "end_step": 1022,
+          "status": "drained",
+          "diagnosis": "Diagnosis: Bottle retrieved from fixture and held by arm0, opened, full liquid remaining. Draining into the blue pool now.\n\n",
+          "state": {
+            "step": 1022,
+            "steps_remaining": 478,
+            "bottle_pos": [
+              -0.1248,
+              0.1134,
+              0.9585
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -74.8,
+              243.4
+            ],
+            "bottle_upright": 0.9904,
+            "arm0_hand_pos": [
+              -0.131,
+              0.1105,
+              1.029
+            ],
+            "arm1_hand_pos": [
+              0.2302,
+              0.23,
+              1.1298
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "place_in_bin",
+          "start_step": 1022,
+          "end_step": 1143,
+          "status": "placed",
+          "diagnosis": "Diagnosis: Full drain achieved (100% collected, 0% remaining). Placing the bottle in the green bin.\n\n\n\n",
+          "state": {
+            "step": 1143,
+            "steps_remaining": 357,
+            "bottle_pos": [
+              0.0684,
+              -0.1361,
+              0.8017
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              118.4,
+              -6.1
+            ],
+            "bottle_upright": 0.9999,
+            "arm0_hand_pos": [
+              -0.0014,
+              -0.1377,
+              0.9279
+            ],
+            "arm1_hand_pos": [
+              0.2302,
+              0.23,
+              1.1298
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": true,
+            "bin_success": true,
+            "process_success": true,
+            "last_fault_reason": "milestone_stall"
+          }
+        }
+      ],
+      "llm_calls": 3,
+      "api_requests": 3,
+      "prompt_tokens": 4358,
+      "completion_tokens": 603,
+      "total_tokens": 4961,
+      "api_elapsed_s": 5.817846742225811,
+      "expert_exempt_collision_free": false,
+      "expert_exempt_success": false,
+      "other_contacts": [
+        {
+          "geoms": [
+            "trash_x_-1",
+            "gripper0_right_hand_collision"
+          ],
+          "first_step": 1115,
+          "first_time_s": 55.72600000002214,
+          "contact_samples": 53,
+          "max_penetration_m": 0.0001493887241965448
+        }
+      ],
+      "case": "no_cap",
+      "seed": 113,
+      "mode": "hybrid_dp_system2",
+      "elapsed_s": 71.252,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.048176893803922524,
+        -0.1328627270629742,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.027420514601740394,
+        0.025691624428611535,
+        0.8236181455072749
+      ],
+      "process_success": false,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": false,
+      "liquid_recovery_success": false,
+      "collected": 0.0,
+      "remaining": 1.0,
+      "spilled": 0.0,
+      "bin_success": false,
+      "bin_stable_steps": 0,
+      "steps": 1500,
+      "collisions": {
+        "collision_free": true,
+        "physics_samples": 37501,
+        "pairs": []
+      },
+      "collision_free": true,
+      "success": false,
+      "termination_reason": "step_budget",
+      "planner_error": null,
+      "fault_events": [
+        {
+          "step": 0,
+          "event": "no_cap_incoming"
+        }
+      ],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": false,
+      "other_contacts": [],
+      "case": "no_cap",
+      "seed": 114,
+      "mode": "dp_only",
+      "elapsed_s": 174.21,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.048176893803922524,
+        -0.1328627270629742,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.06778001909537998,
+        -0.1368527328852108,
+        0.8019041643786757
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 21,
+      "steps": 1153,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 28826,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 675,
+            "first_time_s": 33.74599999999528,
+            "contact_samples": 2514,
+            "max_penetration_m": 0.000762126415783398
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 1017,
+            "first_time_s": 50.81400000001614,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0009407358318148651
+          },
+          {
+            "geoms": [
+              "trash_x_-1",
+              "gripper0_right_hand_collision"
+            ],
+            "first_step": 1125,
+            "first_time_s": 56.21800000002274,
+            "contact_samples": 63,
+            "max_penetration_m": 0.0001777961165053646
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [
+        {
+          "step": 0,
+          "event": "no_cap_incoming"
+        }
+      ],
+      "watchdog_triggers": 1,
+      "watchdog_events": [
+        {
+          "reason": "milestone_stall",
+          "state": {
+            "step": 490,
+            "steps_remaining": 1010,
+            "bottle_pos": [
+              0.0274,
+              0.0257,
+              0.8236
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              77.4,
+              155.7
+            ],
+            "bottle_upright": 0.9938,
+            "arm0_hand_pos": [
+              -0.197,
+              -0.2027,
+              1.0984
+            ],
+            "arm1_hand_pos": [
+              0.0089,
+              0.0147,
+              1.0334
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": true,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": false,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        }
+      ],
+      "recovery_trace": [
+        {
+          "tool": "side_grasp_bottle",
+          "start_step": 490,
+          "end_step": 814,
+          "status": "retrieved",
+          "diagnosis": "Diagnosis: Bottle is seated in the locked fixture and already opened, but the visual policy stalled with 100% liquid remaining. I'll switch to recovery primitives: side-grasp the opened bottle to lift it out of the fixture.\n\n",
+          "state": {
+            "step": 814,
+            "steps_remaining": 686,
+            "bottle_pos": [
+              0.0333,
+              0.0275,
+              1.0487
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              83.3,
+              157.5
+            ],
+            "bottle_upright": 0.9949,
+            "arm0_hand_pos": [
+              0.0303,
+              0.027,
+              1.1185
+            ],
+            "arm1_hand_pos": [
+              0.2302,
+              0.23,
+              1.1298
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "drain_bottle",
+          "start_step": 814,
+          "end_step": 1032,
+          "status": "drained",
+          "diagnosis": "Diagnosis: Bottle retrieved and held upright with full liquid. Draining into the blue pool now.\n\n",
+          "state": {
+            "step": 1032,
+            "steps_remaining": 468,
+            "bottle_pos": [
+              -0.1255,
+              0.1141,
+              0.9583
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -75.5,
+              244.1
+            ],
+            "bottle_upright": 0.9909,
+            "arm0_hand_pos": [
+              -0.1314,
+              0.1112,
+              1.0288
+            ],
+            "arm1_hand_pos": [
+              0.2302,
+              0.23,
+              1.1298
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "place_in_bin",
+          "start_step": 1032,
+          "end_step": 1153,
+          "status": "placed",
+          "diagnosis": "Diagnosis: Full 100% liquid recovered, bottle empty. Placing the bottle in the green bin.\n\n\n\n",
+          "state": {
+            "step": 1153,
+            "steps_remaining": 347,
+            "bottle_pos": [
+              0.0678,
+              -0.1369,
+              0.8019
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              117.8,
+              -6.9
+            ],
+            "bottle_upright": 0.9998,
+            "arm0_hand_pos": [
+              -0.001,
+              -0.1376,
+              0.9278
+            ],
+            "arm1_hand_pos": [
+              0.2302,
+              0.23,
+              1.1298
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": true,
+            "bin_success": true,
+            "process_success": true,
+            "last_fault_reason": "milestone_stall"
+          }
+        }
+      ],
+      "llm_calls": 3,
+      "api_requests": 3,
+      "prompt_tokens": 4342,
+      "completion_tokens": 429,
+      "total_tokens": 4771,
+      "api_elapsed_s": 5.425716825760901,
+      "expert_exempt_collision_free": false,
+      "expert_exempt_success": false,
+      "other_contacts": [
+        {
+          "geoms": [
+            "trash_x_-1",
+            "gripper0_right_hand_collision"
+          ],
+          "first_step": 1125,
+          "first_time_s": 56.21800000002274,
+          "contact_samples": 63,
+          "max_penetration_m": 0.0001777961165053646
+        }
+      ],
+      "case": "no_cap",
+      "seed": 114,
+      "mode": "hybrid_dp_system2",
+      "elapsed_s": 72.724,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.053435375149755535,
+        -0.13279304840088196,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07358220262425288,
+        -0.13416430300643067,
+        0.8023897020479845
+      ],
+      "process_success": false,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": false,
+      "collected": 0.45,
+      "remaining": 0.5499999999999995,
+      "spilled": 4.996003610813204e-16,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 999,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24976,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 442,
+            "first_time_s": 22.093999999998633,
+            "contact_samples": 2955,
+            "max_penetration_m": 0.00083807439806958
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 844,
+            "first_time_s": 42.1920000000056,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0009217204062437201
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [
+        {
+          "step": 783,
+          "event": "drain_stalled_at_45pct"
+        },
+        {
+          "step": 837,
+          "event": "drain_stall_cleared_on_upright"
+        }
+      ],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "drain_stall",
+      "seed": 113,
+      "mode": "dp_only",
+      "elapsed_s": 115.814,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.053435375149755535,
+        -0.13279304840088196,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.06883163569345849,
+        -0.1364803889859138,
+        0.8016819850351151
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 19,
+      "steps": 1218,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 30451,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 442,
+            "first_time_s": 22.093999999998633,
+            "contact_samples": 2955,
+            "max_penetration_m": 0.00083807439806958
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 844,
+            "first_time_s": 42.1920000000056,
+            "contact_samples": 66,
+            "max_penetration_m": 0.0009403420494966674
+          },
+          {
+            "geoms": [
+              "trash_x_-1",
+              "gripper0_right_hand_collision"
+            ],
+            "first_step": 1190,
+            "first_time_s": 59.4600000000267,
+            "contact_samples": 77,
+            "max_penetration_m": 0.0001936937968779893
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [
+        {
+          "step": 783,
+          "event": "drain_stalled_at_45pct"
+        },
+        {
+          "step": 837,
+          "event": "drain_stall_cleared_on_upright"
+        }
+      ],
+      "watchdog_triggers": 1,
+      "watchdog_events": [
+        {
+          "reason": "incomplete_drain",
+          "state": {
+            "step": 877,
+            "steps_remaining": 623,
+            "bottle_pos": [
+              -0.0268,
+              0.0087,
+              0.9989
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              23.2,
+              138.7
+            ],
+            "bottle_upright": 0.996,
+            "arm0_hand_pos": [
+              -0.0296,
+              0.0102,
+              1.0694
+            ],
+            "arm1_hand_pos": [
+              0.23,
+              0.23,
+              1.13
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 0.45,
+            "liquid_remaining": 0.55,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "incomplete_drain"
+          }
+        }
+      ],
+      "recovery_trace": [
+        {
+          "tool": "drain_bottle",
+          "start_step": 877,
+          "end_step": 1097,
+          "status": "drained",
+          "diagnosis": "Diagnosis: bottle is open, retrieved, and held by arm0, but only 45% liquid collected with 55% remaining \u2014 last fault was incomplete_drain. I'll drain again to recover the remaining liquid.\n\n",
+          "state": {
+            "step": 1097,
+            "steps_remaining": 403,
+            "bottle_pos": [
+              -0.1292,
+              0.1118,
+              0.9592
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -79.2,
+              241.8
+            ],
+            "bottle_upright": 0.9947,
+            "arm0_hand_pos": [
+              -0.1334,
+              0.1089,
+              1.0295
+            ],
+            "arm1_hand_pos": [
+              0.23,
+              0.23,
+              1.13
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "incomplete_drain"
+          }
+        },
+        {
+          "tool": "place_in_bin",
+          "start_step": 1097,
+          "end_step": 1218,
+          "status": "placed",
+          "diagnosis": "Diagnosis: Drain succeeded \u2014 100% liquid collected, 0% remaining. Now placing the bottle in the green bin.\n\n\n\n",
+          "state": {
+            "step": 1218,
+            "steps_remaining": 282,
+            "bottle_pos": [
+              0.0688,
+              -0.1365,
+              0.8017
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              118.8,
+              -6.5
+            ],
+            "bottle_upright": 0.9999,
+            "arm0_hand_pos": [
+              0.0006,
+              -0.1377,
+              0.9277
+            ],
+            "arm1_hand_pos": [
+              0.23,
+              0.23,
+              1.13
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": true,
+            "bin_success": true,
+            "process_success": true,
+            "last_fault_reason": "incomplete_drain"
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "api_requests": 2,
+      "prompt_tokens": 2580,
+      "completion_tokens": 337,
+      "total_tokens": 2917,
+      "api_elapsed_s": 2.8234090409241617,
+      "expert_exempt_collision_free": false,
+      "expert_exempt_success": false,
+      "other_contacts": [
+        {
+          "geoms": [
+            "trash_x_-1",
+            "gripper0_right_hand_collision"
+          ],
+          "first_step": 1190,
+          "first_time_s": 59.4600000000267,
+          "contact_samples": 77,
+          "max_penetration_m": 0.0001936937968779893
+        }
+      ],
+      "case": "drain_stall",
+      "seed": 113,
+      "mode": "hybrid_dp_system2",
+      "elapsed_s": 109.72,
+      "video": "drain_stall/hybrid_dp_system2/seed113.mp4"
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.048176893803922524,
+        -0.1328627270629742,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.0746026674982177,
+        -0.13430830212022954,
+        0.8018223637901758
+      ],
+      "process_success": false,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": false,
+      "collected": 0.45,
+      "remaining": 0.5499999999999995,
+      "spilled": 4.996003610813204e-16,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 1024,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 25601,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 470,
+            "first_time_s": 23.497999999997855,
+            "contact_samples": 3547,
+            "max_penetration_m": 0.0007230651234896759
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 918,
+            "first_time_s": 45.89000000001012,
+            "contact_samples": 32,
+            "max_penetration_m": 0.000844385618071867
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [
+        {
+          "step": 820,
+          "event": "drain_stalled_at_45pct"
+        },
+        {
+          "step": 910,
+          "event": "drain_stall_cleared_on_upright"
+        }
+      ],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "drain_stall",
+      "seed": 114,
+      "mode": "dp_only",
+      "elapsed_s": 118.603,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.048176893803922524,
+        -0.1328627270629742,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.06951530355139458,
+        -0.13583254688659158,
+        0.8017900793623394
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 20,
+      "steps": 1277,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 31926,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 470,
+            "first_time_s": 23.497999999997855,
+            "contact_samples": 3547,
+            "max_penetration_m": 0.0007230651234896759
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 918,
+            "first_time_s": 45.89000000001012,
+            "contact_samples": 64,
+            "max_penetration_m": 0.000844385618071867
+          },
+          {
+            "geoms": [
+              "trash_x_-1",
+              "gripper0_right_hand_collision"
+            ],
+            "first_step": 1249,
+            "first_time_s": 62.42800000003033,
+            "contact_samples": 58,
+            "max_penetration_m": 0.00016346945059532043
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [
+        {
+          "step": 820,
+          "event": "drain_stalled_at_45pct"
+        },
+        {
+          "step": 910,
+          "event": "drain_stall_cleared_on_upright"
+        }
+      ],
+      "watchdog_triggers": 1,
+      "watchdog_events": [
+        {
+          "reason": "incomplete_drain",
+          "state": {
+            "step": 938,
+            "steps_remaining": 562,
+            "bottle_pos": [
+              -0.0272,
+              0.0129,
+              1.0
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              22.8,
+              142.9
+            ],
+            "bottle_upright": 0.9974,
+            "arm0_hand_pos": [
+              -0.0293,
+              0.0122,
+              1.0713
+            ],
+            "arm1_hand_pos": [
+              0.2303,
+              0.2299,
+              1.1298
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 0.45,
+            "liquid_remaining": 0.55,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "incomplete_drain"
+          }
+        }
+      ],
+      "recovery_trace": [
+        {
+          "tool": "drain_bottle",
+          "start_step": 938,
+          "end_step": 1156,
+          "status": "drained",
+          "diagnosis": "Diagnosis: Bottle is open, retrieved, and held by arm0, but only 45% liquid collected with 55% remaining \u2014 last fault was incomplete_drain. I'll drain again to recover the remaining liquid.\n\n",
+          "state": {
+            "step": 1156,
+            "steps_remaining": 344,
+            "bottle_pos": [
+              -0.1265,
+              0.1124,
+              0.9594
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -76.5,
+              242.4
+            ],
+            "bottle_upright": 0.9922,
+            "arm0_hand_pos": [
+              -0.1327,
+              0.1094,
+              1.03
+            ],
+            "arm1_hand_pos": [
+              0.2303,
+              0.2299,
+              1.1298
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "incomplete_drain"
+          }
+        },
+        {
+          "tool": "place_in_bin",
+          "start_step": 1156,
+          "end_step": 1277,
+          "status": "placed",
+          "diagnosis": "Diagnosis: Drain succeeded \u2014 100% liquid collected, 0% remaining. Bottle is held and upright. Placing it in the green bin.\n\n\n\n",
+          "state": {
+            "step": 1277,
+            "steps_remaining": 223,
+            "bottle_pos": [
+              0.0695,
+              -0.1358,
+              0.8018
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              119.5,
+              -5.8
+            ],
+            "bottle_upright": 0.9998,
+            "arm0_hand_pos": [
+              -0.0014,
+              -0.1378,
+              0.9279
+            ],
+            "arm1_hand_pos": [
+              0.2303,
+              0.2299,
+              1.1298
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": true,
+            "bin_success": true,
+            "process_success": true,
+            "last_fault_reason": "incomplete_drain"
+          }
+        }
+      ],
+      "llm_calls": 2,
+      "api_requests": 2,
+      "prompt_tokens": 2589,
+      "completion_tokens": 359,
+      "total_tokens": 2948,
+      "api_elapsed_s": 3.3020767639391124,
+      "expert_exempt_collision_free": false,
+      "expert_exempt_success": false,
+      "other_contacts": [
+        {
+          "geoms": [
+            "trash_x_-1",
+            "gripper0_right_hand_collision"
+          ],
+          "first_step": 1249,
+          "first_time_s": 62.42800000003033,
+          "contact_samples": 58,
+          "max_penetration_m": 0.00016346945059532043
+        }
+      ],
+      "case": "drain_stall",
+      "seed": 114,
+      "mode": "hybrid_dp_system2",
+      "elapsed_s": 117.499,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.053435375149755535,
+        -0.13279304840088196,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.027439237478231637,
+        0.026332824258585425,
+        0.8238348906029407
+      ],
+      "process_success": false,
+      "fixture_loaded": true,
+      "opened": false,
+      "retrieved": false,
+      "liquid_recovery_success": false,
+      "collected": 0.0,
+      "remaining": 1.0,
+      "spilled": 0.0,
+      "bin_success": false,
+      "bin_stable_steps": 0,
+      "steps": 1500,
+      "collisions": {
+        "collision_free": true,
+        "physics_samples": 37501,
+        "pairs": []
+      },
+      "collision_free": true,
+      "success": false,
+      "termination_reason": "step_budget",
+      "planner_error": null,
+      "fault_events": [
+        {
+          "step": 308,
+          "event": "sticky_cap_cycle_rejected_first_lift"
+        }
+      ],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": false,
+      "other_contacts": [],
+      "case": "sticky_cap_cycle",
+      "seed": 113,
+      "mode": "dp_only",
+      "elapsed_s": 173.066,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.053435375149755535,
+        -0.13279304840088196,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.06684016721952249,
+        -0.13674120813608776,
+        0.8015869543952516
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 19,
+      "steps": 1384,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 34601,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 906,
+            "first_time_s": 45.298000000009395,
+            "contact_samples": 2499,
+            "max_penetration_m": 0.0007691397957920722
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 1248,
+            "first_time_s": 62.36400000003025,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0009763830113255589
+          },
+          {
+            "geoms": [
+              "trash_x_-1",
+              "gripper0_right_hand_collision"
+            ],
+            "first_step": 1356,
+            "first_time_s": 67.76800000002346,
+            "contact_samples": 67,
+            "max_penetration_m": 0.00018994431755961152
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [
+        {
+          "step": 308,
+          "event": "sticky_cap_cycle_rejected_first_lift"
+        },
+        {
+          "step": 456,
+          "event": "sticky_cap_cycle_cleared"
+        }
+      ],
+      "watchdog_triggers": 1,
+      "watchdog_events": [
+        {
+          "reason": "milestone_stall",
+          "state": {
+            "step": 449,
+            "steps_remaining": 1051,
+            "bottle_pos": [
+              0.0274,
+              0.0263,
+              0.8238
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              77.4,
+              156.3
+            ],
+            "bottle_upright": 0.9926,
+            "arm0_hand_pos": [
+              -0.1998,
+              -0.2036,
+              1.1004
+            ],
+            "arm1_hand_pos": [
+              0.0151,
+              0.0182,
+              0.9765
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": true,
+            "opened": false,
+            "cap_held": false,
+            "bottle_retrieved": false,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        }
+      ],
+      "recovery_trace": [
+        {
+          "tool": "uncap_bottle",
+          "start_step": 449,
+          "end_step": 802,
+          "status": "opened",
+          "diagnosis": "Diagnosis: Bottle is seated in the locked fixture but still capped (`opened: false`), and the visual policy stalled at a milestone. I'll use the recovery primitive to uncap directly.\n\n",
+          "state": {
+            "step": 802,
+            "steps_remaining": 698,
+            "bottle_pos": [
+              0.0274,
+              0.0263,
+              0.8239
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              77.4,
+              156.3
+            ],
+            "bottle_upright": 0.9927,
+            "arm0_hand_pos": [
+              -0.2004,
+              -0.2036,
+              1.1006
+            ],
+            "arm1_hand_pos": [
+              0.231,
+              0.2296,
+              1.1291
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": true,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": false,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "side_grasp_bottle",
+          "start_step": 802,
+          "end_step": 1045,
+          "status": "retrieved",
+          "diagnosis": "Diagnosis: Cap removed successfully. Now I'll side-grasp the opened bottle and lift it from the fixture.\n\n",
+          "state": {
+            "step": 1045,
+            "steps_remaining": 455,
+            "bottle_pos": [
+              0.0331,
+              0.0281,
+              1.0485
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              83.1,
+              158.1
+            ],
+            "bottle_upright": 0.9959,
+            "arm0_hand_pos": [
+              0.0311,
+              0.0277,
+              1.1184
+            ],
+            "arm1_hand_pos": [
+              0.2309,
+              0.2297,
+              1.1292
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "drain_bottle",
+          "start_step": 1045,
+          "end_step": 1263,
+          "status": "drained",
+          "diagnosis": "Diagnosis: Bottle retrieved and held upright with full liquid. Draining into the blue pool now.\n\n\n\n",
+          "state": {
+            "step": 1263,
+            "steps_remaining": 237,
+            "bottle_pos": [
+              -0.127,
+              0.114,
+              0.9581
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -77.0,
+              244.0
+            ],
+            "bottle_upright": 0.9923,
+            "arm0_hand_pos": [
+              -0.132,
+              0.1112,
+              1.0288
+            ],
+            "arm1_hand_pos": [
+              0.2309,
+              0.2297,
+              1.1292
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "place_in_bin",
+          "start_step": 1263,
+          "end_step": 1384,
+          "status": "placed",
+          "diagnosis": "Diagnosis: Full recovery achieved (100% collected, 0% remaining). Placing the bottle in the green bin.\n\n",
+          "state": {
+            "step": 1384,
+            "steps_remaining": 116,
+            "bottle_pos": [
+              0.0668,
+              -0.1367,
+              0.8016
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              116.8,
+              -6.7
+            ],
+            "bottle_upright": 0.9999,
+            "arm0_hand_pos": [
+              -0.0001,
+              -0.1375,
+              0.9281
+            ],
+            "arm1_hand_pos": [
+              0.2309,
+              0.2298,
+              1.1292
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": true,
+            "bin_success": true,
+            "process_success": true,
+            "last_fault_reason": "milestone_stall"
+          }
+        }
+      ],
+      "llm_calls": 4,
+      "api_requests": 4,
+      "prompt_tokens": 6364,
+      "completion_tokens": 429,
+      "total_tokens": 6793,
+      "api_elapsed_s": 6.525594510836527,
+      "expert_exempt_collision_free": false,
+      "expert_exempt_success": false,
+      "other_contacts": [
+        {
+          "geoms": [
+            "trash_x_-1",
+            "gripper0_right_hand_collision"
+          ],
+          "first_step": 1356,
+          "first_time_s": 67.76800000002346,
+          "contact_samples": 67,
+          "max_penetration_m": 0.00018994431755961152
+        }
+      ],
+      "case": "sticky_cap_cycle",
+      "seed": 113,
+      "mode": "hybrid_dp_system2",
+      "elapsed_s": 72.347,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.048176893803922524,
+        -0.1328627270629742,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.027314445517768383,
+        0.026170625130436657,
+        0.8228618095599868
+      ],
+      "process_success": false,
+      "fixture_loaded": true,
+      "opened": false,
+      "retrieved": false,
+      "liquid_recovery_success": false,
+      "collected": 0.0,
+      "remaining": 1.0,
+      "spilled": 0.0,
+      "bin_success": false,
+      "bin_stable_steps": 0,
+      "steps": 1500,
+      "collisions": {
+        "collision_free": true,
+        "physics_samples": 37501,
+        "pairs": []
+      },
+      "collision_free": true,
+      "success": false,
+      "termination_reason": "step_budget",
+      "planner_error": null,
+      "fault_events": [
+        {
+          "step": 337,
+          "event": "sticky_cap_cycle_rejected_first_lift"
+        }
+      ],
+      "watchdog_triggers": 0,
+      "watchdog_events": [],
+      "recovery_trace": [],
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": false,
+      "other_contacts": [],
+      "case": "sticky_cap_cycle",
+      "seed": 114,
+      "mode": "dp_only",
+      "elapsed_s": 172.838,
+      "video": null
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.048176893803922524,
+        -0.1328627270629742,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07055747518087109,
+        -0.13519684956085892,
+        0.801919260616622
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 13,
+      "steps": 1384,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 34601,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 903,
+            "first_time_s": 45.1400000000092,
+            "contact_samples": 2660,
+            "max_penetration_m": 0.0008541151094634819
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 1248,
+            "first_time_s": 62.36400000003025,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0008534104490842687
+          },
+          {
+            "geoms": [
+              "trash_x_-1",
+              "gripper0_right_hand_collision"
+            ],
+            "first_step": 1356,
+            "first_time_s": 67.77800000002344,
+            "contact_samples": 47,
+            "max_penetration_m": 0.00012506984680993457
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "placed",
+      "planner_error": null,
+      "fault_events": [
+        {
+          "step": 337,
+          "event": "sticky_cap_cycle_rejected_first_lift"
+        },
+        {
+          "step": 455,
+          "event": "sticky_cap_cycle_cleared"
+        }
+      ],
+      "watchdog_triggers": 1,
+      "watchdog_events": [
+        {
+          "reason": "milestone_stall",
+          "state": {
+            "step": 449,
+            "steps_remaining": 1051,
+            "bottle_pos": [
+              0.0273,
+              0.0262,
+              0.8229
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              77.3,
+              156.2
+            ],
+            "bottle_upright": 0.996,
+            "arm0_hand_pos": [
+              -0.1997,
+              -0.2037,
+              1.1005
+            ],
+            "arm1_hand_pos": [
+              0.0141,
+              0.0178,
+              0.9832
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": true,
+            "opened": false,
+            "cap_held": false,
+            "bottle_retrieved": false,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        }
+      ],
+      "recovery_trace": [
+        {
+          "tool": "uncap_bottle",
+          "start_step": 449,
+          "end_step": 799,
+          "status": "opened",
+          "diagnosis": "Diagnosis: Bottle is seated in the locked fixture, upright, still capped, with 100% liquid remaining. The visual policy stalled at the uncapping milestone. I'll attempt the press-lift uncap cycle directly.\n\n",
+          "state": {
+            "step": 799,
+            "steps_remaining": 701,
+            "bottle_pos": [
+              0.0273,
+              0.0262,
+              0.8229
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              77.3,
+              156.2
+            ],
+            "bottle_upright": 0.996,
+            "arm0_hand_pos": [
+              -0.2004,
+              -0.2036,
+              1.1006
+            ],
+            "arm1_hand_pos": [
+              0.231,
+              0.2296,
+              1.1291
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": true,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": false,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "side_grasp_bottle",
+          "start_step": 799,
+          "end_step": 1046,
+          "status": "retrieved",
+          "diagnosis": "Diagnosis: Cap removed successfully; bottle is open in the locked fixture with full liquid. Next, side-grasp and lift it out for draining.\n\n",
+          "state": {
+            "step": 1046,
+            "steps_remaining": 454,
+            "bottle_pos": [
+              0.0338,
+              0.0281,
+              1.049
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              83.8,
+              158.1
+            ],
+            "bottle_upright": 0.9934,
+            "arm0_hand_pos": [
+              0.0293,
+              0.0274,
+              1.1186
+            ],
+            "arm1_hand_pos": [
+              0.2309,
+              0.2297,
+              1.1292
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 0.0,
+            "liquid_remaining": 1.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "drain_bottle",
+          "start_step": 1046,
+          "end_step": 1263,
+          "status": "drained",
+          "diagnosis": "Diagnosis: Bottle retrieved and held upright with 100% liquid. Draining into the blue pool now.\n\n\n\n",
+          "state": {
+            "step": 1263,
+            "steps_remaining": 237,
+            "bottle_pos": [
+              -0.1229,
+              0.1131,
+              0.9589
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              -72.9,
+              243.1
+            ],
+            "bottle_upright": 0.9887,
+            "arm0_hand_pos": [
+              -0.1302,
+              0.11,
+              1.0291
+            ],
+            "arm1_hand_pos": [
+              0.2309,
+              0.2297,
+              1.1292
+            ],
+            "arm0_holding_bottle": true,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": false,
+            "bin_success": false,
+            "process_success": false,
+            "last_fault_reason": "milestone_stall"
+          }
+        },
+        {
+          "tool": "place_in_bin",
+          "start_step": 1263,
+          "end_step": 1384,
+          "status": "placed",
+          "diagnosis": "Diagnosis: Full recovery achieved \u2014 100% of liquid collected, bottle empty and held upright. Placing it in the green bin.\n\n",
+          "state": {
+            "step": 1384,
+            "steps_remaining": 116,
+            "bottle_pos": [
+              0.0706,
+              -0.1352,
+              0.8019
+            ],
+            "bottle_xy_offset_from_infeed_mm": [
+              120.6,
+              -5.2
+            ],
+            "bottle_upright": 0.9997,
+            "arm0_hand_pos": [
+              -0.0024,
+              -0.1378,
+              0.9276
+            ],
+            "arm1_hand_pos": [
+              0.2309,
+              0.2298,
+              1.1292
+            ],
+            "arm0_holding_bottle": false,
+            "fixture_loaded": true,
+            "fixture_locked": false,
+            "opened": true,
+            "cap_held": false,
+            "bottle_retrieved": true,
+            "liquid_collected": 1.0,
+            "liquid_remaining": 0.0,
+            "in_trash": true,
+            "bin_success": true,
+            "process_success": true,
+            "last_fault_reason": "milestone_stall"
+          }
+        }
+      ],
+      "llm_calls": 4,
+      "api_requests": 4,
+      "prompt_tokens": 6388,
+      "completion_tokens": 390,
+      "total_tokens": 6778,
+      "api_elapsed_s": 4.016110412077978,
+      "expert_exempt_collision_free": false,
+      "expert_exempt_success": false,
+      "other_contacts": [
+        {
+          "geoms": [
+            "trash_x_-1",
+            "gripper0_right_hand_collision"
+          ],
+          "first_step": 1356,
+          "first_time_s": 67.77800000002344,
+          "contact_samples": 47,
+          "max_penetration_m": 0.00012506984680993457
+        }
+      ],
+      "case": "sticky_cap_cycle",
+      "seed": 114,
+      "mode": "hybrid_dp_system2",
+      "elapsed_s": 69.742,
+      "video": null
+    }
+  ]
+}

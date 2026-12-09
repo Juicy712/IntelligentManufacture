@@ -10,7 +10,9 @@
 /.aws/
 /.github-publish/
 /.idea/
-/.vscode/
+/.vscode/*
+!/.vscode/tasks.json
+/tongji.local.toml
 __pycache__/
 *.py[cod]
 *.pth

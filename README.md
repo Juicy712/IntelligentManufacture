@@ -25,7 +25,43 @@
 
 全工序通过检查夹紧、开盖、重新取瓶、废液回收和最终入箱。严格成功要求全过程无评测规则所定义的非预期碰撞，且松爪后在箱内连续稳定 10 个控制步（0.5 秒）。第 317 轮的 10 个回合均记录到搬运臂接触废液盒边缘和自身底座，两对接触也出现在专家对照中。补充分析豁免这两对接触时，第 200 轮成功为 9/10，第 317 轮为 10/10。[评测实现](simulation/eval_v11_joint.py) · [第 317 轮逐回合汇总](results/epoch317/summary.csv) · [接触豁免统计](results/epoch317/expert_exempt.json)
 
-正式训练在第 317 轮保存后结束。2026-12-08 完成的评测中，10 回合均收集全部等效废液，用时 950–1,133 步。第 200 轮唯一未稳定入箱的种子 119 在第 317 轮第 984 步达标。后续重点是两处重复接触、更宽来料扰动下的闭环表现，以及 MBSE 的需求、接口与仿真验证关系。[专家演示](results/expert_demo.mp4) · [第 317 轮种子 119 回放](results/epoch317/seed119.mp4)
+正式训练在第 317 轮保存后结束。2026-12-08 完成的 ±4 mm 评测中，10 回合均收集全部等效废液，用时 950–1,133 步。第 200 轮唯一未稳定入箱的种子 119 在第 317 轮第 984 步达标。[专家演示](results/expert_demo.mp4) · [第 317 轮种子 119 回放](results/epoch317/seed119.mp4)
+
+### 分布外扰动与异常工况摸底（第 317 轮）
+
+为明确纯视觉 DP（System 1）的能力边界，在空闲 GPU 上使用与训练一致的 EGL 渲染，对第 317 轮权重补充了空间分布外偏移与过程异常注入摸底（每回合上限 1,500 步；全工序通过同样要求夹紧、开盖、取瓶、≥95% 废液回收与稳定入箱）：
+
+| 测试工况 | 场景说明 | 全工序通过 | 稳定入箱 | 典型表现 |
+| --- | --- | ---: | ---: | --- |
+| `±12 mm` 随机偏移 | 1.5 倍最大训练扰动（种子 113–115） | 3/3 | 3/3 | 961–1,284 步完成全工序 |
+| `±16 mm` 随机偏移 | 2 倍最大训练扰动（种子 113–115） | 3/3 | 3/3 | 995–1,117 步完成全工序 |
+| `+18/+18 mm` 角点 | 固定极限正角点来料（种子 113） | 0/1 | 0/1 | 来料处空抓闭合后悬停超时 |
+| `-18/-18 mm` 角点 | 固定极限负角点来料（种子 113） | 0/1 | 0/1 | 偏抓后在夹具外半空悬停超时 |
+| `infeed_bump` | 抓前第 15 步来料突发滑移 `+15/+12 mm` | 1/2 | 1/2 | 净偏移较小回合追抓成功，大偏移回合漏抓超时 |
+| `sticky_cap` | 首次 5 mm 脱扣动作触发拦截 1 次 | 2/2 | 2/2 | 在瓶盖上方短暂停顿后继续上提完成（未退回重来） |
+| `no_cap` | 无盖来料次品瓶（初始已无盖） | 0/2 | 0/2 | 装入固定架后开盖臂悬停在空瓶口，双臂死锁至超时 |
+| `drain_stall` | 首次倾倒至 45% 堵流，回正后清障 | 0/1 | 1/1 | 无法感知瓶内残液，直接将剩余 55% 酒液的瓶投入绿箱 |
+
+第 317 轮纯视觉 DP 在本批 ±16 mm 扰动样本中完成闭环。±18 mm 角点、无盖来料与不可见的残液故障用于验证故障恢复。[摸底评测入口](simulation/probe_v11_stress.py)
+
+### 纯 DP 与 Hybrid 对照
+
+两组使用相同的第 317 轮权重、16 个配对初态和每回合 1,500 步的上限。Hybrid 先执行视觉 DP，检测到工序停滞或排液不足等情况时，由同济平台的 DeepSeek-V4.1-Flash 选择恢复原语。2026-12-09 完成 8 种工况、32 个回合的 CUDA/EGL 仿真评测。
+
+| 工况 | 纯 DP 全工序通过 | Hybrid 全工序通过 |
+| --- | ---: | ---: |
+| 标称 ±4 mm | 3/3 | 3/3 |
+| 随机偏移 ±16 mm | 3/3 | 3/3 |
+| ±18 mm 正、负角点 | 0/2 | 2/2 |
+| 来料滑移 | 1/2 | 1/2 |
+| 无瓶盖 | 0/2 | 2/2 |
+| 排液堵流 | 0/2 | 2/2 |
+| 开盖重压 | 0/2 | 2/2 |
+| 合计 | 7/16 | 15/16 |
+
+逐对比较，9 对从失败转为通过，1 对从通过转为失败。纯 DP 堵流时只回收 45% 的废液，Hybrid 两次都补倒至 100% 后入箱。标称下 Hybrid 未触发接管，步数与纯 DP 一致。整轮发出 41 次 API 请求，累计等待 84.2 秒，使用 72,712 Token。[逐回合 CSV](results/hybrid_1796811190078210601/comparison_summary.csv) · [评测 JSON](results/hybrid_1796811190078210601/comparison_summary.json) · [堵流恢复回放](results/hybrid_1796811190078210601/drain_stall/hybrid_dp_system2/seed113.mp4)
+
+两组严格成功均为 0/16。按前述两对接触豁免规则，同时完成全工序且无额外接触的回合为纯 DP 7/16、Hybrid 5/16。Hybrid 的 11 个接管回合均在入箱时记录到夹爪接触绿箱左壁。滑移种子 113 在瓶身仍倾斜时接管，三次入箱对准失败。[滑移接管回放](results/hybrid_1796811190078210601/infeed_bump/hybrid_dp_system2/seed113.mp4)
 
 ## 安装与演示
 
@@ -54,6 +90,27 @@ OPENBLAS_NUM_THREADS=1 MUJOCO_GL=osmesa .venv/bin/python -m simulation.eval_v11_
 ```
 
 再次运行时使用新的输出目录。评测逐回合写入 JSON，`completed` 为 `true` 表示指定回合已全部完成。去掉 `--video-dir` 可跳过录像，策略仍需要离屏渲染来获取相机观测。
+
+摸底入口支持 `--offset-xy` 指定固定偏移，以及用 `--suite` 批量运行工况。以下命令单独复跑无盖场景。
+
+```bash
+OPENBLAS_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -m simulation.probe_v11_stress \
+  --checkpoint outputs/checkpoints/model_epoch_317.pth \
+  --scenario no_cap --episodes 2 --seed 113 --jitter 0.004 --horizon 1500 \
+  --output outputs/probe/no_cap.json --video outputs/probe/no_cap_seed113.mp4 --device cuda
+```
+
+### 复跑纯 DP 与 Hybrid 对照
+
+确保第 317 轮权重位于 `outputs/checkpoints/model_epoch_317.pth`，并在同一 Python 环境安装 `httpx==0.27.0`。将 [密钥模板](tongji.example.toml) 复制为项目根目录的 `tongji.local.toml`，填入 [同济平台](https://agi.tongji.edu.cn/models/hub/125) 签发的 API Key。该本地文件已加入 Git 忽略规则。
+
+在 VS Code 打开项目根目录，从命令面板选 **运行任务（Tasks: Run Task）**，再选 **运行第 2 项和第 4 项对照评测**。也可在项目根目录运行以下命令。
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m simulation.agentic.runner
+```
+
+评测按 [工况套件](simulation/agentic/hybrid_benchmark.json) 配对运行，逐回合写入 `results/hybrid_<时间戳>/`。可用 `--case drain_stall` 单独评测堵流，或用 `--mode dp_only` 单独复跑纯 DP 基线。
 
 ## 从示教重新训练
 
