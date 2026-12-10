@@ -44,7 +44,7 @@
 
 第 317 轮纯视觉 DP 在本批 ±16 mm 扰动样本中完成闭环。±18 mm 角点、无盖来料与不可见的残液故障用于验证故障恢复。[摸底评测入口](simulation/probe_v11_stress.py)
 
-### 纯 DP 与 Hybrid 对照
+### 纯 DP 与 Hybrid v1 对照
 
 两组使用相同的第 317 轮权重、16 个配对初态和每回合 1,500 步的上限。Hybrid 先执行视觉 DP，检测到工序停滞或排液不足等情况时，由同济平台的 DeepSeek-V4.1-Flash 选择恢复原语。2026-12-09 完成 8 种工况、32 个回合的 CUDA/EGL 仿真评测。
 
@@ -100,7 +100,7 @@ OPENBLAS_NUM_THREADS=1 MUJOCO_GL=egl .venv/bin/python -m simulation.probe_v11_st
   --output outputs/probe/no_cap.json --video outputs/probe/no_cap_seed113.mp4 --device cuda
 ```
 
-### 复跑纯 DP 与 Hybrid 对照
+### 复跑纯 DP 与 Hybrid v1 对照
 
 确保第 317 轮权重位于 `outputs/checkpoints/model_epoch_317.pth`，并在同一 Python 环境安装 `httpx==0.27.0`。将 [密钥模板](tongji.example.toml) 复制为项目根目录的 `tongji.local.toml`，填入 [同济平台](https://agi.tongji.edu.cn/models/hub/125) 签发的 API Key。该本地文件已加入 Git 忽略规则。
 
@@ -111,6 +111,42 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m simulation.agentic.runner
 ```
 
 评测按 [工况套件](simulation/agentic/hybrid_benchmark.json) 配对运行，逐回合写入 `results/hybrid_<时间戳>/`。可用 `--case drain_stall` 单独评测堵流，或用 `--mode dp_only` 单独复跑纯 DP 基线。
+
+### 运行 Robot-Use Hybrid v2
+
+v2 从第 0 步向同济 DeepSeek-V4.1-Flash 提供工位、开盖头和搬运腕部的三视角拼图，以及 17 维双臂本体观测。模型每轮选择一项操作，可分段运行第 317 轮 DP、调用恢复原语或结束回合。请求保留最近两张拼图。底层原语使用仿真几何做闭环对位，全工序和碰撞指标由仿真评测器计算。
+
+沿用 `tongji.local.toml` 与第 317 轮权重。在 VS Code 命令面板选择 **运行任务** → **运行 Robot-Use Hybrid v2 对照评测（20 对）**，或在项目根目录启动。
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m simulation.agentic_v2.runner
+```
+
+新版套件按标称 ±4 mm、±18 mm 外圈、无盖和开盖重压四类工况各跑五个配对初态。所有回合逐局落盘，Hybrid 另存每轮的图像与决策记录。默认目录为 `results/robot_use_hybrid_<时间戳>/`。可追加 `--per-case 1 --mode robot_use_hybrid` 抽查四个代表回合。[新版入口](simulation/agentic_v2/runner.py) · [20 个配对初态](simulation/agentic_v2/hybrid_benchmark.json)
+
+### 运行 Robot-Use Hybrid v3（当前版：`14/20`）
+
+v3 给模型工位、正俯视、开盖近景、搬运腕部四路纯原图 RGB，以及 17 维本体观测（不依赖相机标定与仿真真值）。模型可让第 317 轮视觉 DP 连续自主执行全流程，系统仅在双臂纯本体运动静止或原地悬停时自动停顿交回模型接管；模型通过单臂绝对位姿或相对路点纠错，完成后再交还 DP 或手动收尾。[v3 入口](simulation/agentic_v3/runner.py) · [四视角样图](results/robot_use_v3_observation.jpg)
+
+沿用 `tongji.local.toml`、第 317 轮权重与 `horizon=2500`、`max-agent-turns=1000`。在 VS Code 选择 **运行任务** → **运行 Robot-Use Hybrid v3（20 局）**，或在项目根目录启动：
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -u -m simulation.agentic_v3.runner
+```
+
+默认每局最多 2,500 步、1,000 轮模型调用，结果写到 `results/robot_use_v3_<时间戳>/`。追加 `--per-case 1` 可抽查四局，追加 `--case ood_edge_18mm --seed 115` 可单独复评该初态。汇总自动并列同初态的 1,500 步纯 DP 历史成绩（全工序 5/20）。
+
+2026-12-10 完成 Robot-Use Hybrid v2.1 与 v3.1（纯 RGB 零标定）正式 20 局对照评测，初始瓶位逐局与历史纯 DP 一致：
+
+| 工况 | 纯 DP（1,500 步） | v2.1 固定原语（1,500 步） | v3.1 自由路点（2,500 步） | v3.1 零额外碰撞通过 |
+| --- | ---: | ---: | ---: | ---: |
+| 标称 ±4 mm (`nominal_j4`) | 5/5 | 5/5 | 5/5 | 5/5 |
+| ±18 mm 外圈 (`ood_edge_18mm`) | 0/5 | 0/5 | 0/5 | 0/5 |
+| 无盖 (`no_cap`) | 0/5 | 4/5 | 4/5 | 4/5 |
+| 开盖重压 (`sticky_cap_cycle`) | 0/5 | 0/5 | 5/5 | 5/5 |
+| 合计 | 5/20 | 9/20 | 14/20 | 14/20 |
+
+v3.1 在非外圈三组达到 `14/15` 全工序通过且全程零非豁免碰撞；`ood_edge_18mm` 受限于无标定纯 RGB 对 `4 mm` 卡槽的盲抓落位精度尚未突破。[v2.1 逐局 CSV](results/robot_use_hybrid_1796828109609681147/comparison_summary.csv) · [v3.1 逐局 CSV](results/robot_use_v3_1_formal/comparison_summary.csv) · [v3.1 完整 JSON](results/robot_use_v3_1_formal/comparison_summary.json)
 
 ## 从示教重新训练
 
