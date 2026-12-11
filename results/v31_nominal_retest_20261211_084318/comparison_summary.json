@@ -1,0 +1,1516 @@
+{
+  "version": "robot_use_v3.1",
+  "checkpoint": "/Data/IntelligentManufacture/outputs/beer_station/v11_training/joint_paper_qip_y0pt/v11_dp/20261206203453/models/model_epoch_317.pth",
+  "device": "cuda",
+  "renderer": "egl",
+  "planner": "DeepSeek-V4.1-Flash",
+  "modes": [
+    "robot_use_hybrid"
+  ],
+  "horizon": 2500,
+  "settle_steps": 10,
+  "hybrid_stop_on_process_success": true,
+  "max_agent_turns": 1000,
+  "cases": [
+    {
+      "name": "nominal_j4",
+      "scenario": "nominal",
+      "jitter": 0.004,
+      "seeds": [
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122
+      ]
+    }
+  ],
+  "requested_episodes": 10,
+  "completed": true,
+  "episodes": [
+    {
+      "initial_bottle_xyz": [
+        -0.053435375149755535,
+        -0.13279304840088196,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07358220262425288,
+        -0.13416430300643067,
+        0.8023897020479845
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 999,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24976,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 442,
+            "first_time_s": 22.093999999998633,
+            "contact_samples": 2955,
+            "max_penetration_m": 0.00083807439806958
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 844,
+            "first_time_s": 42.1920000000056,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0009217204062437201
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "process_complete",
+      "planner_error": null,
+      "fault_events": [],
+      "agent_turns": 1,
+      "agent_trace": [
+        {
+          "turn": 1,
+          "tool": "run_dp_policy",
+          "arguments": "{}",
+          "start_step": 0,
+          "end_step": 999,
+          "proprioception": {
+            "robot0_eef_pos": [
+              -0.07777,
+              0.0,
+              1.01104
+            ],
+            "robot0_eef_quat": [
+              0.7055,
+              0.70585,
+              0.04495,
+              0.04497
+            ],
+            "robot0_gripper_qpos": [
+              0.02083,
+              -0.02083
+            ],
+            "robot1_eef_pos": [
+              0.07675,
+              0.12,
+              1.00311
+            ],
+            "robot1_eef_quat": [
+              0.70585,
+              -0.7055,
+              -0.04497,
+              0.04495
+            ],
+            "robot1_press_qpos": [
+              0.0
+            ],
+            "step": 0,
+            "steps_remaining": 2500
+          },
+          "status": "process_complete",
+          "feedback": {
+            "status": "process_complete",
+            "steps_used": 999
+          },
+          "diagnosis": ""
+        }
+      ],
+      "llm_calls": 1,
+      "api_requests": 1,
+      "prompt_tokens": 4277,
+      "completion_tokens": 65,
+      "total_tokens": 4342,
+      "api_elapsed_s": 0.6570430130232126,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "nominal_j4",
+      "seed": 113,
+      "mode": "robot_use_hybrid",
+      "offset_xy": null,
+      "horizon": 2500,
+      "historical": false,
+      "baseline_initial_xyz_verified": true,
+      "elapsed_s": 115.42,
+      "video": "nominal_j4/robot_use_hybrid/seed113.mp4",
+      "observations": "nominal_j4/robot_use_hybrid/seed113_observations"
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.048176893803922524,
+        -0.1328627270629742,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.0746026674982177,
+        -0.13430830212022954,
+        0.8018223637901758
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 1024,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 25601,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 470,
+            "first_time_s": 23.497999999997855,
+            "contact_samples": 3547,
+            "max_penetration_m": 0.0007230651234896759
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 918,
+            "first_time_s": 45.89000000001012,
+            "contact_samples": 32,
+            "max_penetration_m": 0.000844385618071867
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "process_complete",
+      "planner_error": null,
+      "fault_events": [],
+      "agent_turns": 1,
+      "agent_trace": [
+        {
+          "turn": 1,
+          "tool": "run_dp_policy",
+          "arguments": "{}",
+          "start_step": 0,
+          "end_step": 1024,
+          "proprioception": {
+            "robot0_eef_pos": [
+              -0.07777,
+              0.0,
+              1.01104
+            ],
+            "robot0_eef_quat": [
+              0.7055,
+              0.70585,
+              0.04495,
+              0.04497
+            ],
+            "robot0_gripper_qpos": [
+              0.02083,
+              -0.02083
+            ],
+            "robot1_eef_pos": [
+              0.07675,
+              0.12,
+              1.00311
+            ],
+            "robot1_eef_quat": [
+              0.70585,
+              -0.7055,
+              -0.04497,
+              0.04495
+            ],
+            "robot1_press_qpos": [
+              0.0
+            ],
+            "step": 0,
+            "steps_remaining": 2500
+          },
+          "status": "process_complete",
+          "feedback": {
+            "status": "process_complete",
+            "steps_used": 1024
+          },
+          "diagnosis": ""
+        }
+      ],
+      "llm_calls": 1,
+      "api_requests": 1,
+      "prompt_tokens": 4277,
+      "completion_tokens": 159,
+      "total_tokens": 4436,
+      "api_elapsed_s": 1.134834896074608,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "nominal_j4",
+      "seed": 114,
+      "mode": "robot_use_hybrid",
+      "offset_xy": null,
+      "horizon": 2500,
+      "historical": false,
+      "baseline_initial_xyz_verified": true,
+      "elapsed_s": 118.566,
+      "video": "nominal_j4/robot_use_hybrid/seed114.mp4",
+      "observations": "nominal_j4/robot_use_hybrid/seed114_observations"
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.04838129580648976,
+        -0.12917032742827722,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07474182322782476,
+        -0.1339550867425656,
+        0.80161922423242
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 1009,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 25226,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 447,
+            "first_time_s": 22.319999999998508,
+            "contact_samples": 3496,
+            "max_penetration_m": 0.0007188158909918469
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 908,
+            "first_time_s": 45.372000000009486,
+            "contact_samples": 32,
+            "max_penetration_m": 0.0008866901899333701
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "process_complete",
+      "planner_error": null,
+      "fault_events": [],
+      "agent_turns": 1,
+      "agent_trace": [
+        {
+          "turn": 1,
+          "tool": "run_dp_policy",
+          "arguments": "{}",
+          "start_step": 0,
+          "end_step": 1009,
+          "proprioception": {
+            "robot0_eef_pos": [
+              -0.07777,
+              0.0,
+              1.01104
+            ],
+            "robot0_eef_quat": [
+              0.7055,
+              0.70585,
+              0.04495,
+              0.04497
+            ],
+            "robot0_gripper_qpos": [
+              0.02083,
+              -0.02083
+            ],
+            "robot1_eef_pos": [
+              0.07675,
+              0.12,
+              1.00311
+            ],
+            "robot1_eef_quat": [
+              0.70585,
+              -0.7055,
+              -0.04497,
+              0.04495
+            ],
+            "robot1_press_qpos": [
+              0.0
+            ],
+            "step": 0,
+            "steps_remaining": 2500
+          },
+          "status": "process_complete",
+          "feedback": {
+            "status": "process_complete",
+            "steps_used": 1009
+          },
+          "diagnosis": ""
+        }
+      ],
+      "llm_calls": 1,
+      "api_requests": 1,
+      "prompt_tokens": 4277,
+      "completion_tokens": 200,
+      "total_tokens": 4477,
+      "api_elapsed_s": 1.2314321300946176,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "nominal_j4",
+      "seed": 115,
+      "mode": "robot_use_hybrid",
+      "offset_xy": null,
+      "horizon": 2500,
+      "historical": false,
+      "baseline_initial_xyz_verified": true,
+      "elapsed_s": 117.422,
+      "video": "nominal_j4/robot_use_hybrid/seed115.mp4",
+      "observations": "nominal_j4/robot_use_hybrid/seed115_observations"
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.05262104187302912,
+        -0.1269846230829068,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07497894798720561,
+        -0.13415220194808916,
+        0.8013850031227013
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 970,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24251,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 441,
+            "first_time_s": 22.00999999999868,
+            "contact_samples": 3336,
+            "max_penetration_m": 0.0007699082537993198
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 868,
+            "first_time_s": 43.37800000000705,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0008226934282384857
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "process_complete",
+      "planner_error": null,
+      "fault_events": [],
+      "agent_turns": 1,
+      "agent_trace": [
+        {
+          "turn": 1,
+          "tool": "run_dp_policy",
+          "arguments": "{}",
+          "start_step": 0,
+          "end_step": 970,
+          "proprioception": {
+            "robot0_eef_pos": [
+              -0.07777,
+              0.0,
+              1.01104
+            ],
+            "robot0_eef_quat": [
+              0.7055,
+              0.70585,
+              0.04495,
+              0.04497
+            ],
+            "robot0_gripper_qpos": [
+              0.02083,
+              -0.02083
+            ],
+            "robot1_eef_pos": [
+              0.07675,
+              0.12,
+              1.00311
+            ],
+            "robot1_eef_quat": [
+              0.70585,
+              -0.7055,
+              -0.04497,
+              0.04495
+            ],
+            "robot1_press_qpos": [
+              0.0
+            ],
+            "step": 0,
+            "steps_remaining": 2500
+          },
+          "status": "process_complete",
+          "feedback": {
+            "status": "process_complete",
+            "steps_used": 970
+          },
+          "diagnosis": ""
+        }
+      ],
+      "llm_calls": 1,
+      "api_requests": 1,
+      "prompt_tokens": 4277,
+      "completion_tokens": 66,
+      "total_tokens": 4343,
+      "api_elapsed_s": 0.8317335171159357,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "nominal_j4",
+      "seed": 116,
+      "mode": "robot_use_hybrid",
+      "offset_xy": null,
+      "horizon": 2500,
+      "historical": false,
+      "baseline_initial_xyz_verified": true,
+      "elapsed_s": 112.553,
+      "video": "nominal_j4/robot_use_hybrid/seed116.mp4",
+      "observations": "nominal_j4/robot_use_hybrid/seed116_observations"
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.04699990591940912,
+        -0.13273695211434614,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.0766045522640185,
+        -0.13481014717922526,
+        0.8018990679420661
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 975,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24376,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 441,
+            "first_time_s": 22.01199999999868,
+            "contact_samples": 3703,
+            "max_penetration_m": 0.0008380927374584449
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 870,
+            "first_time_s": 43.464000000007154,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0008752073697740892
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "process_complete",
+      "planner_error": null,
+      "fault_events": [],
+      "agent_turns": 1,
+      "agent_trace": [
+        {
+          "turn": 1,
+          "tool": "run_dp_policy",
+          "arguments": "{}",
+          "start_step": 0,
+          "end_step": 975,
+          "proprioception": {
+            "robot0_eef_pos": [
+              -0.07777,
+              0.0,
+              1.01104
+            ],
+            "robot0_eef_quat": [
+              0.7055,
+              0.70585,
+              0.04495,
+              0.04497
+            ],
+            "robot0_gripper_qpos": [
+              0.02083,
+              -0.02083
+            ],
+            "robot1_eef_pos": [
+              0.07675,
+              0.12,
+              1.00311
+            ],
+            "robot1_eef_quat": [
+              0.70585,
+              -0.7055,
+              -0.04497,
+              0.04495
+            ],
+            "robot1_press_qpos": [
+              0.0
+            ],
+            "step": 0,
+            "steps_remaining": 2500
+          },
+          "status": "process_complete",
+          "feedback": {
+            "status": "process_complete",
+            "steps_used": 975
+          },
+          "diagnosis": ""
+        }
+      ],
+      "llm_calls": 1,
+      "api_requests": 1,
+      "prompt_tokens": 4277,
+      "completion_tokens": 105,
+      "total_tokens": 4382,
+      "api_elapsed_s": 3.348003363935277,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "nominal_j4",
+      "seed": 117,
+      "mode": "robot_use_hybrid",
+      "offset_xy": null,
+      "horizon": 2500,
+      "historical": false,
+      "baseline_initial_xyz_verified": true,
+      "elapsed_s": 114.843,
+      "video": "nominal_j4/robot_use_hybrid/seed117.mp4",
+      "observations": "nominal_j4/robot_use_hybrid/seed117_observations"
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.04655448284299865,
+        -0.12649950466558454,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07645293447117464,
+        -0.13513308887256206,
+        0.8017387852085063
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 1033,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 25826,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 517,
+            "first_time_s": 25.81799999999657,
+            "contact_samples": 3419,
+            "max_penetration_m": 0.0007709555856965114
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 926,
+            "first_time_s": 46.280000000010595,
+            "contact_samples": 33,
+            "max_penetration_m": 0.0010680700500356637
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "process_complete",
+      "planner_error": null,
+      "fault_events": [],
+      "agent_turns": 1,
+      "agent_trace": [
+        {
+          "turn": 1,
+          "tool": "run_dp_policy",
+          "arguments": "{}",
+          "start_step": 0,
+          "end_step": 1033,
+          "proprioception": {
+            "robot0_eef_pos": [
+              -0.07777,
+              0.0,
+              1.01104
+            ],
+            "robot0_eef_quat": [
+              0.7055,
+              0.70585,
+              0.04495,
+              0.04497
+            ],
+            "robot0_gripper_qpos": [
+              0.02083,
+              -0.02083
+            ],
+            "robot1_eef_pos": [
+              0.07675,
+              0.12,
+              1.00311
+            ],
+            "robot1_eef_quat": [
+              0.70585,
+              -0.7055,
+              -0.04497,
+              0.04495
+            ],
+            "robot1_press_qpos": [
+              0.0
+            ],
+            "step": 0,
+            "steps_remaining": 2500
+          },
+          "status": "process_complete",
+          "feedback": {
+            "status": "process_complete",
+            "steps_used": 1033
+          },
+          "diagnosis": ""
+        }
+      ],
+      "llm_calls": 1,
+      "api_requests": 1,
+      "prompt_tokens": 4277,
+      "completion_tokens": 65,
+      "total_tokens": 4342,
+      "api_elapsed_s": 0.7207206638995558,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "nominal_j4",
+      "seed": 118,
+      "mode": "robot_use_hybrid",
+      "offset_xy": null,
+      "horizon": 2500,
+      "historical": false,
+      "baseline_initial_xyz_verified": true,
+      "elapsed_s": 119.522,
+      "video": "nominal_j4/robot_use_hybrid/seed118.mp4",
+      "observations": "nominal_j4/robot_use_hybrid/seed118_observations"
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.046350076805003124,
+        -0.12814310230017797,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07461653132953781,
+        -0.1341793852463749,
+        0.8015684946817273
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 983,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24576,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 437,
+            "first_time_s": 21.84599999999877,
+            "contact_samples": 3503,
+            "max_penetration_m": 0.0007411225392344046
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 880,
+            "first_time_s": 43.95200000000775,
+            "contact_samples": 32,
+            "max_penetration_m": 0.0008241601727643211
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "process_complete",
+      "planner_error": null,
+      "fault_events": [],
+      "agent_turns": 1,
+      "agent_trace": [
+        {
+          "turn": 1,
+          "tool": "run_dp_policy",
+          "arguments": "{}",
+          "start_step": 0,
+          "end_step": 983,
+          "proprioception": {
+            "robot0_eef_pos": [
+              -0.07777,
+              0.0,
+              1.01104
+            ],
+            "robot0_eef_quat": [
+              0.7055,
+              0.70585,
+              0.04495,
+              0.04497
+            ],
+            "robot0_gripper_qpos": [
+              0.02083,
+              -0.02083
+            ],
+            "robot1_eef_pos": [
+              0.07675,
+              0.12,
+              1.00311
+            ],
+            "robot1_eef_quat": [
+              0.70585,
+              -0.7055,
+              -0.04497,
+              0.04495
+            ],
+            "robot1_press_qpos": [
+              0.0
+            ],
+            "step": 0,
+            "steps_remaining": 2500
+          },
+          "status": "process_complete",
+          "feedback": {
+            "status": "process_complete",
+            "steps_used": 983
+          },
+          "diagnosis": ""
+        }
+      ],
+      "llm_calls": 1,
+      "api_requests": 1,
+      "prompt_tokens": 4277,
+      "completion_tokens": 65,
+      "total_tokens": 4342,
+      "api_elapsed_s": 0.730775190051645,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "nominal_j4",
+      "seed": 119,
+      "mode": "robot_use_hybrid",
+      "offset_xy": null,
+      "horizon": 2500,
+      "historical": false,
+      "baseline_initial_xyz_verified": true,
+      "elapsed_s": 113.409,
+      "video": "nominal_j4/robot_use_hybrid/seed119.mp4",
+      "observations": "nominal_j4/robot_use_hybrid/seed119_observations"
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.04717006752579533,
+        -0.13354344030051088,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07539463958238862,
+        -0.13438929742006597,
+        0.8014893061371632
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 980,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24501,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 444,
+            "first_time_s": 22.197999999998576,
+            "contact_samples": 3728,
+            "max_penetration_m": 0.0008281880221427012
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 879,
+            "first_time_s": 43.9120000000077,
+            "contact_samples": 34,
+            "max_penetration_m": 0.0010649291559490237
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "process_complete",
+      "planner_error": null,
+      "fault_events": [],
+      "agent_turns": 1,
+      "agent_trace": [
+        {
+          "turn": 1,
+          "tool": "run_dp_policy",
+          "arguments": "{}",
+          "start_step": 0,
+          "end_step": 980,
+          "proprioception": {
+            "robot0_eef_pos": [
+              -0.07777,
+              0.0,
+              1.01104
+            ],
+            "robot0_eef_quat": [
+              0.7055,
+              0.70585,
+              0.04495,
+              0.04497
+            ],
+            "robot0_gripper_qpos": [
+              0.02083,
+              -0.02083
+            ],
+            "robot1_eef_pos": [
+              0.07675,
+              0.12,
+              1.00311
+            ],
+            "robot1_eef_quat": [
+              0.70585,
+              -0.7055,
+              -0.04497,
+              0.04495
+            ],
+            "robot1_press_qpos": [
+              0.0
+            ],
+            "step": 0,
+            "steps_remaining": 2500
+          },
+          "status": "process_complete",
+          "feedback": {
+            "status": "process_complete",
+            "steps_used": 980
+          },
+          "diagnosis": ""
+        }
+      ],
+      "llm_calls": 1,
+      "api_requests": 1,
+      "prompt_tokens": 4277,
+      "completion_tokens": 210,
+      "total_tokens": 4487,
+      "api_elapsed_s": 1.2922014510259032,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "nominal_j4",
+      "seed": 120,
+      "mode": "robot_use_hybrid",
+      "offset_xy": null,
+      "horizon": 2500,
+      "historical": false,
+      "baseline_initial_xyz_verified": true,
+      "elapsed_s": 114.08,
+      "video": "nominal_j4/robot_use_hybrid/seed120.mp4",
+      "observations": "nominal_j4/robot_use_hybrid/seed120_observations"
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.048937473529443776,
+        -0.13161678020957948,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07402956847735871,
+        -0.1344312058803072,
+        0.8015523669277853
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 957,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 23926,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 433,
+            "first_time_s": 21.64599999999888,
+            "contact_samples": 3631,
+            "max_penetration_m": 0.000735360368846669
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 855,
+            "first_time_s": 42.704000000006225,
+            "contact_samples": 33,
+            "max_penetration_m": 0.000907324335366555
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "process_complete",
+      "planner_error": null,
+      "fault_events": [],
+      "agent_turns": 1,
+      "agent_trace": [
+        {
+          "turn": 1,
+          "tool": "run_dp_policy",
+          "arguments": "{}",
+          "start_step": 0,
+          "end_step": 957,
+          "proprioception": {
+            "robot0_eef_pos": [
+              -0.07777,
+              0.0,
+              1.01104
+            ],
+            "robot0_eef_quat": [
+              0.7055,
+              0.70585,
+              0.04495,
+              0.04497
+            ],
+            "robot0_gripper_qpos": [
+              0.02083,
+              -0.02083
+            ],
+            "robot1_eef_pos": [
+              0.07675,
+              0.12,
+              1.00311
+            ],
+            "robot1_eef_quat": [
+              0.70585,
+              -0.7055,
+              -0.04497,
+              0.04495
+            ],
+            "robot1_press_qpos": [
+              0.0
+            ],
+            "step": 0,
+            "steps_remaining": 2500
+          },
+          "status": "process_complete",
+          "feedback": {
+            "status": "process_complete",
+            "steps_used": 957
+          },
+          "diagnosis": ""
+        }
+      ],
+      "llm_calls": 1,
+      "api_requests": 1,
+      "prompt_tokens": 4277,
+      "completion_tokens": 115,
+      "total_tokens": 4392,
+      "api_elapsed_s": 0.8669980550184846,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "nominal_j4",
+      "seed": 121,
+      "mode": "robot_use_hybrid",
+      "offset_xy": null,
+      "horizon": 2500,
+      "historical": false,
+      "baseline_initial_xyz_verified": true,
+      "elapsed_s": 110.844,
+      "video": "nominal_j4/robot_use_hybrid/seed121.mp4",
+      "observations": "nominal_j4/robot_use_hybrid/seed121_observations"
+    },
+    {
+      "initial_bottle_xyz": [
+        -0.047397179384039034,
+        -0.132595007991094,
+        0.802
+      ],
+      "final_bottle_xyz": [
+        0.07685864966340948,
+        -0.13711627579672925,
+        0.8020990339026711
+      ],
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "retrieved": true,
+      "liquid_recovery_success": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "steps": 965,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24126,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 430,
+            "first_time_s": 21.48799999999897,
+            "contact_samples": 4342,
+            "max_penetration_m": 0.0008211694057750641
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 860,
+            "first_time_s": 42.98400000000657,
+            "contact_samples": 34,
+            "max_penetration_m": 0.0009688974588147881
+          }
+        ]
+      },
+      "collision_free": false,
+      "success": false,
+      "termination_reason": "process_complete",
+      "planner_error": null,
+      "fault_events": [],
+      "agent_turns": 1,
+      "agent_trace": [
+        {
+          "turn": 1,
+          "tool": "run_dp_policy",
+          "arguments": "{}",
+          "start_step": 0,
+          "end_step": 965,
+          "proprioception": {
+            "robot0_eef_pos": [
+              -0.07777,
+              0.0,
+              1.01104
+            ],
+            "robot0_eef_quat": [
+              0.7055,
+              0.70585,
+              0.04495,
+              0.04497
+            ],
+            "robot0_gripper_qpos": [
+              0.02083,
+              -0.02083
+            ],
+            "robot1_eef_pos": [
+              0.07675,
+              0.12,
+              1.00311
+            ],
+            "robot1_eef_quat": [
+              0.70585,
+              -0.7055,
+              -0.04497,
+              0.04495
+            ],
+            "robot1_press_qpos": [
+              0.0
+            ],
+            "step": 0,
+            "steps_remaining": 2500
+          },
+          "status": "process_complete",
+          "feedback": {
+            "status": "process_complete",
+            "steps_used": 965
+          },
+          "diagnosis": ""
+        }
+      ],
+      "llm_calls": 1,
+      "api_requests": 1,
+      "prompt_tokens": 4277,
+      "completion_tokens": 65,
+      "total_tokens": 4342,
+      "api_elapsed_s": 0.7859068501275033,
+      "expert_exempt_collision_free": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "case": "nominal_j4",
+      "seed": 122,
+      "mode": "robot_use_hybrid",
+      "offset_xy": null,
+      "horizon": 2500,
+      "historical": false,
+      "baseline_initial_xyz_verified": true,
+      "elapsed_s": 111.731,
+      "video": "nominal_j4/robot_use_hybrid/seed122.mp4",
+      "observations": "nominal_j4/robot_use_hybrid/seed122_observations"
+    }
+  ],
+  "baseline_csv": "results/v31_overnight_20261210_223129/comparison_summary.csv",
+  "baseline_episodes": [
+    {
+      "case": "nominal_j4",
+      "seed": 113,
+      "mode": "dp_only",
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "liquid_recovery_success": true,
+      "bin_success": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "steps": 999,
+      "elapsed_s": 115.621,
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "agent_turns": 0,
+      "horizon": 2500,
+      "historical": true
+    },
+    {
+      "case": "nominal_j4",
+      "seed": 114,
+      "mode": "dp_only",
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "liquid_recovery_success": true,
+      "bin_success": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "steps": 1024,
+      "elapsed_s": 116.765,
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "agent_turns": 0,
+      "horizon": 2500,
+      "historical": true
+    },
+    {
+      "case": "nominal_j4",
+      "seed": 115,
+      "mode": "dp_only",
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "liquid_recovery_success": true,
+      "bin_success": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "steps": 1009,
+      "elapsed_s": 115.329,
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "agent_turns": 0,
+      "horizon": 2500,
+      "historical": true
+    },
+    {
+      "case": "nominal_j4",
+      "seed": 116,
+      "mode": "dp_only",
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "liquid_recovery_success": true,
+      "bin_success": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "steps": 970,
+      "elapsed_s": 111.084,
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "agent_turns": 0,
+      "horizon": 2500,
+      "historical": true
+    },
+    {
+      "case": "nominal_j4",
+      "seed": 117,
+      "mode": "dp_only",
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "liquid_recovery_success": true,
+      "bin_success": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "steps": 975,
+      "elapsed_s": 111.004,
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "agent_turns": 0,
+      "horizon": 2500,
+      "historical": true
+    },
+    {
+      "case": "nominal_j4",
+      "seed": 118,
+      "mode": "dp_only",
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "liquid_recovery_success": true,
+      "bin_success": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "steps": 1033,
+      "elapsed_s": 117.816,
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "agent_turns": 0,
+      "horizon": 2500,
+      "historical": true
+    },
+    {
+      "case": "nominal_j4",
+      "seed": 119,
+      "mode": "dp_only",
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "liquid_recovery_success": true,
+      "bin_success": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "steps": 983,
+      "elapsed_s": 111.53,
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "agent_turns": 0,
+      "horizon": 2500,
+      "historical": true
+    },
+    {
+      "case": "nominal_j4",
+      "seed": 120,
+      "mode": "dp_only",
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "liquid_recovery_success": true,
+      "bin_success": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "steps": 980,
+      "elapsed_s": 111.935,
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "agent_turns": 0,
+      "horizon": 2500,
+      "historical": true
+    },
+    {
+      "case": "nominal_j4",
+      "seed": 121,
+      "mode": "dp_only",
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "liquid_recovery_success": true,
+      "bin_success": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "steps": 957,
+      "elapsed_s": 108.798,
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "agent_turns": 0,
+      "horizon": 2500,
+      "historical": true
+    },
+    {
+      "case": "nominal_j4",
+      "seed": 122,
+      "mode": "dp_only",
+      "process_success": true,
+      "fixture_loaded": true,
+      "opened": true,
+      "liquid_recovery_success": true,
+      "bin_success": true,
+      "expert_exempt_success": true,
+      "other_contacts": [],
+      "steps": 965,
+      "elapsed_s": 109.852,
+      "llm_calls": 0,
+      "api_requests": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "api_elapsed_s": 0.0,
+      "agent_turns": 0,
+      "horizon": 2500,
+      "historical": true
+    }
+  ],
+  "case_summary": [
+    {
+      "case": "nominal_j4",
+      "mode": "dp_only",
+      "horizons": [
+        2500
+      ],
+      "completed": 10,
+      "process_successes": 10,
+      "bin_successes": 10,
+      "process_without_extra_contacts": 10,
+      "llm_calls": 0
+    },
+    {
+      "case": "nominal_j4",
+      "mode": "robot_use_hybrid",
+      "horizons": [
+        2500
+      ],
+      "completed": 10,
+      "process_successes": 10,
+      "bin_successes": 10,
+      "process_without_extra_contacts": 10,
+      "llm_calls": 10
+    }
+  ]
+}

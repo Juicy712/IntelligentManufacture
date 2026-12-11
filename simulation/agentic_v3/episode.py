@@ -24,6 +24,10 @@ MIN_DP_STEPS = 80
 MAX_DP_STEPS = 2500
 
 
+class ProcessCompleted(Exception):
+    """Stop the current tool at the first step that passes the private scorer."""
+
+
 class EpisodeScorer:
     def __init__(self, station):
         self.station = station
@@ -64,6 +68,8 @@ class RobotUseEpisode:
         self.scorer.sample(action)
         if self.video:
             self.video.capture()
+        if self.scorer.placed and self.station._check_success():
+            raise ProcessCompleted
 
     def run_dp_segment(self, max_steps, renderers, options):
         start = self.steps
@@ -181,10 +187,14 @@ class RobotUseEpisode:
                 function = calls[0].get("function")
                 if isinstance(function, dict):
                     name, arguments = function.get("name"), function.get("arguments")
-                result = self.execute(name, arguments, dp_renderers, options)
-                for index, call in enumerate(calls):
-                    feedback = result if index == 0 else dict(status="use_one_tool_per_turn")
-                    messages.append(dict(role="tool", tool_call_id=call["id"], content=json.dumps(feedback)))
+                try:
+                    result = self.execute(name, arguments, dp_renderers, options)
+                except ProcessCompleted:
+                    result = dict(status="process_complete", steps_used=self.steps - start)
+                else:
+                    for index, call in enumerate(calls):
+                        feedback = result if index == 0 else dict(status="use_one_tool_per_turn")
+                        messages.append(dict(role="tool", tool_call_id=call["id"], content=json.dumps(feedback)))
             else:
                 if message.get("content"):
                     messages.append(message)
@@ -194,7 +204,7 @@ class RobotUseEpisode:
                                            end_step=self.steps, proprioception=measured, status=status,
                                            feedback=result, diagnosis=message.get("content")))
             print(f"Agent turn {turn}: {name or 'no tool'} [{start} → {self.steps}] {status}", flush=True)
-            if status == "agent_finished":
+            if status in ("agent_finished", "process_complete"):
                 return status
             if self.steps >= self.horizon:
                 return "step_budget"

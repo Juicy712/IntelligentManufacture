@@ -1,4 +1,4 @@
-"""Evaluate Robot-Use v3 and report the historical pure DP rows for matched seeds."""
+"""Evaluate Robot-Use v3.1 with fresh or historical matched pure DP trials."""
 
 import argparse
 from contextlib import nullcontext
@@ -16,8 +16,9 @@ from ..agentic_v2.runner import FIELDS as V2_FIELDS, SUITE, case_episodes
 
 
 MODE = "robot_use_hybrid"
+DP_MODE = "dp_only"
 BASELINE = PROJECT / "results/robot_use_hybrid_1796828109609681147/comparison_summary.csv"
-FIELDS = (*V2_FIELDS, "horizon", "historical", "baseline_initial_xyz_verified")
+FIELDS = (*V2_FIELDS, "horizon", "historical", "baseline_initial_xyz_verified", "termination_reason", "planner_error")
 BOOLEAN_FIELDS = (
     "process_success", "fixture_loaded", "opened", "liquid_recovery_success", "bin_success",
     "expert_exempt_success",
@@ -63,7 +64,7 @@ def write_results(output, report):
     rows = report["baseline_episodes"] + report["episodes"]
     report["case_summary"] = []
     for case in report["cases"]:
-        for mode in ("dp_only", MODE):
+        for mode in (DP_MODE, MODE):
             group = [row for row in rows if row["case"] == case["name"] and row["mode"] == mode]
             if group:
                 report["case_summary"].append(dict(
@@ -103,6 +104,7 @@ def configure_rendering(device):
 def evaluate(args, cases, trials, planner, device, checkpoint, torch):
     from robomimic.utils.file_utils import policy_from_checkpoint
 
+    from ..agentic.episode import Episode
     from ..dual_arm_station import v11_opener_kwargs
     from ..eval_v11_joint import reset_episode, validate_policy
     from ..pipeline import Video
@@ -110,6 +112,7 @@ def evaluate(args, cases, trials, planner, device, checkpoint, torch):
     from .episode import RobotUseEpisode
 
     baseline, expected_positions = load_baseline(args.baseline_csv, trials)
+    modes = (DP_MODE, MODE) if args.mode == "both" else (args.mode,)
     torch.set_num_threads(2)
     archive = torch.load(checkpoint, map_location="cpu", weights_only=False)
     opener = v11_opener_kwargs(archive["env_metadata"]["env_kwargs"])
@@ -120,47 +123,68 @@ def evaluate(args, cases, trials, planner, device, checkpoint, torch):
     history = validate_policy(policy, v11_passive=True)
     args.output.mkdir(parents=True, exist_ok=False)
     report = dict(version="robot_use_v3.1", checkpoint=str(checkpoint), device=str(device),
-                  renderer=os.environ["MUJOCO_GL"], planner=args.model, horizon=args.horizon,
-                  settle_steps=10, max_agent_turns=args.max_agent_turns, cases=cases,
-                  requested_episodes=len(trials), completed=False, episodes=[],
+                  renderer=os.environ["MUJOCO_GL"], planner=args.model if planner else None,
+                  modes=modes, horizon=args.horizon,
+                  settle_steps=10, hybrid_stop_on_process_success=MODE in modes,
+                  max_agent_turns=args.max_agent_turns, cases=cases,
+                  requested_episodes=len(trials) * len(modes), completed=False, episodes=[],
                   baseline_csv=str(args.baseline_csv) if args.baseline_csv else None,
                   baseline_episodes=baseline)
     write_results(args.output, report)
     with torch.inference_mode():
         for case, seed, offset in trials:
             name = case["name"]
-            print(f"{name} seed={seed} {MODE} started", flush=True)
-            started = time.monotonic()
-            torch.manual_seed(seed)
-            station = FaultInjectedStation(
-                scenario=case["scenario"], offset_xy=offset, jitter=case.get("jitter", 0.004),
-                **opener, v11=True, seed=seed, has_renderer=False, has_offscreen_renderer=False,
-                use_camera_obs=False, ignore_done=True,
-            )
-            out = args.output / name / MODE
-            video_path = out / f"seed{seed}.mp4"
-            image_dir = out / f"seed{seed}_observations"
             expected = expected_positions.get((name, seed))
-            try:
-                reset_episode(station, seed)
-                with (nullcontext() if args.no_video else Video(video_path, station)) as video:
-                    episode = RobotUseEpisode(station, policy, history, args.horizon, video)
-                    if expected is not None and math.dist(episode.scorer.initial_bottle_xyz, expected) > 1e-10:
-                        raise ValueError(f"historical start position differs for {name} seed {seed}")
-                    result = episode.run_agent(planner, args.max_agent_turns, image_dir)
-            finally:
-                station.close()
-            result.update(case=name, seed=seed, mode=MODE, offset_xy=offset, horizon=args.horizon,
-                          historical=False, baseline_initial_xyz_verified=expected is not None,
-                          elapsed_s=round(time.monotonic() - started, 3),
-                          video=None if args.no_video else str(video_path.relative_to(args.output)),
-                          observations=str(image_dir.relative_to(args.output)))
-            report["episodes"].append(result)
-            report["completed"] = len(report["episodes"]) == len(trials) and not result["planner_error"]
-            write_results(args.output, report)
-            print(json.dumps({key: result[key] for key in FIELDS}, ensure_ascii=False), flush=True)
-            if result["planner_error"]:
-                raise PlannerError(result["planner_error"])
+            for mode in modes:
+                progress = f'{len(report["episodes"]) + 1}/{report["requested_episodes"]}'
+                print(f"[{progress}] {name} seed={seed} {mode} started", flush=True)
+                started = time.monotonic()
+                torch.manual_seed(seed)
+                station = FaultInjectedStation(
+                    scenario=case["scenario"], offset_xy=offset, jitter=case.get("jitter", 0.004),
+                    **opener, v11=True, seed=seed, has_renderer=False, has_offscreen_renderer=False,
+                    use_camera_obs=False, ignore_done=True,
+                )
+                out = args.output / name / mode
+                video_path = out / f"seed{seed}.mp4"
+                image_dir = out / f"seed{seed}_observations"
+                try:
+                    reset_episode(station, seed)
+                    initial = station.bottle_pos.tolist()
+                    verified = expected is not None
+                    if verified and math.dist(initial, expected) > 1e-10:
+                        raise ValueError(f"matched DP start position differs for {name} seed {seed}")
+                    with (nullcontext() if args.no_video else Video(video_path, station)) as video:
+                        if mode == DP_MODE:
+                            result = Episode(station, policy, history, args.horizon, video=video).run()
+                            result.update(agent_turns=0, agent_trace=[])
+                            expected = initial
+                        else:
+                            episode = RobotUseEpisode(station, policy, history, args.horizon, video)
+                            result = episode.run_agent(planner, args.max_agent_turns, image_dir)
+                finally:
+                    station.close()
+                result.update(case=name, seed=seed, mode=mode, offset_xy=offset, horizon=args.horizon,
+                              historical=False, baseline_initial_xyz_verified=verified,
+                              elapsed_s=round(time.monotonic() - started, 3),
+                              video=None if args.no_video else str(video_path.relative_to(args.output)),
+                              observations=str(image_dir.relative_to(args.output)) if mode == MODE else None)
+                report["episodes"].append(result)
+                report["completed"] = (
+                    len(report["episodes"]) == report["requested_episodes"]
+                    and not any(row["planner_error"] for row in report["episodes"])
+                )
+                write_results(args.output, report)
+                print(json.dumps({key: result[key] for key in FIELDS}, ensure_ascii=False), flush=True)
+                if result["planner_error"]:
+                    message = result["planner_error"]
+                    if args.mode != "both" or message in (
+                        "Tongji AGI HTTP 401", "Tongji AGI HTTP 403", "Tongji AGI HTTP 404",
+                    ):
+                        raise PlannerError(message)
+                    print(f"{name} seed={seed} planner error: {message}", file=sys.stderr, flush=True)
+    if not report["completed"]:
+        raise PlannerError(f"Planner errors recorded in {args.output / 'comparison_summary.json'}")
 
 
 def parse_args(argv=None):
@@ -170,8 +194,8 @@ def parse_args(argv=None):
     parser.add_argument("--case", action="append", default=[])
     parser.add_argument("--seed", type=int, help="select this seed from the specified suite")
     parser.add_argument("--per-case", type=int, help="run only the first N seeds of each case")
-    parser.add_argument("--mode", choices=(MODE,), default=MODE)
-    parser.add_argument("--baseline-csv", type=Path, default=BASELINE if BASELINE.is_file() else None)
+    parser.add_argument("--mode", choices=(MODE, DP_MODE, "both"), default=MODE)
+    parser.add_argument("--baseline-csv", type=Path, help="historical DP CSV for Hybrid-only runs")
     parser.add_argument("--output", type=Path, default=PROJECT / "results" / f"robot_use_v3_{time.time_ns()}")
     parser.add_argument("--device", choices=("auto", "cuda", "cpu"), default="auto")
     parser.add_argument("--max-agent-turns", type=int, default=1000)
@@ -186,6 +210,10 @@ def parse_args(argv=None):
         parser.error("--per-case must be positive")
     if args.seed is not None and (args.seed < 0 or args.per_case is not None):
         parser.error("--seed must be nonnegative and cannot be combined with --per-case")
+    if args.mode == MODE and args.baseline_csv is None and BASELINE.is_file():
+        args.baseline_csv = BASELINE
+    if args.mode != MODE and args.baseline_csv is not None:
+        parser.error("--baseline-csv is only used with --mode robot_use_hybrid")
     if args.output.exists():
         parser.error(f"use a new output directory: {args.output}")
     return args
@@ -213,7 +241,7 @@ def main():
         from .planner import VisionPlanner
 
         print(f"Results directory: {args.output}", flush=True)
-        with VisionPlanner(args.api_base, args.model) as planner:
+        with (nullcontext() if args.mode == DP_MODE else VisionPlanner(args.api_base, args.model)) as planner:
             evaluate(args, cases, trials, planner, torch.device(device), checkpoint, torch)
     except (OSError, KeyError, TypeError, ValueError, PlannerError) as error:
         sys.exit(f"{error}")

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import httpx
 import mujoco
@@ -17,7 +17,7 @@ from .agentic.planner import planner_stats
 from .agentic_v2.episode import score_episode
 from .agentic_v2.observation import PROPRIO_KEYS
 from .agentic_v3.controller import SIDE_GRIP, StallWindow, WaypointController, parse_waypoints
-from .agentic_v3.episode import RobotUseEpisode
+from .agentic_v3.episode import ProcessCompleted, RobotUseEpisode
 from .agentic_v3.observation import RENDER_SIZE, render_agent_observation
 from .agentic_v3.planner import VisionPlanner
 from .agentic_v3.runner import BASELINE, SUITE, case_episodes, load_baseline, load_suite, parse_args
@@ -129,6 +129,26 @@ class WaypointTests(TestCase):
         self.assertEqual(requested_limits, [6144, 8192])
         self.assertEqual(stats["output_limit_retries"], 1)
 
+    def test_scored_success_ends_dp_without_another_planner_turn(self):
+        station = Mock(bottle_pos=np.zeros(3))
+        station._check_success.side_effect = [False, True]
+        policy = Mock(return_value=np.zeros(13))
+        planner = Mock()
+        planner.plan.return_value = tool_turn("run_dp_policy", {})
+        episode = RobotUseEpisode(station, policy, 2, horizon=11)
+        module = "simulation.agentic_v3.episode"
+        with (patch(f"{module}.released_in_bin", return_value=True),
+              patch(f"{module}.observe", return_value={"stub": np.zeros(1)}),
+              patch(f"{module}.proprioception", return_value={}),
+              patch(f"{module}.render_agent_observation", return_value=b""),
+              patch(f"{module}.append_observation", return_value={}),
+              patch.object(episode.stall_window, "sample", return_value={"stalled": False})):
+            reason = episode.control(planner, 2, None, None, None, None)
+        self.assertEqual(reason, "process_complete")
+        self.assertEqual(station.step.call_count, 11)
+        planner.plan.assert_called_once()
+        self.assertEqual(episode.scorer.events[0]["status"], "process_complete")
+
 
 class PhysicsTests(TestCase):
     def episode(self, scenario="nominal", seed=113, offset=None):
@@ -200,10 +220,12 @@ class PhysicsTests(TestCase):
         self.move(episode, 0, point((.028, .024, 1.12)), point((-.145, .128, 1.04)),
                   point((-.145, .128, 1.04), wait=50, orientation={"preset": "side_grip", "roll_deg": -124}),
                   point((-.145, .128, 1.05), "side_grip", wait=10))
-        self.move(episode, 0, point((.094, -.135, 1.10), "side_grip"),
-                  point((.094, -.135, .878), speed="slow", wait=10), point(gripper="open", wait=12),
-                  point((.094, -.135, .945)), point((.019, -.135, .945)))
-        result = score_episode(episode.scorer, "agent_finished", None)
+        with self.assertRaises(ProcessCompleted):
+            self.move(episode, 0, point((.094, -.135, 1.10), "side_grip"),
+                      point((.094, -.135, .878), speed="slow", wait=10), point(gripper="open", wait=12),
+                      point((.094, -.135, .945)), point((.019, -.135, .945)))
+        result = score_episode(episode.scorer, "process_complete", None)
+        self.assertEqual(result["bin_stable_steps"], 10)
         self.assertGreaterEqual(result["collected"], .95)
         self.assertTrue(result["process_success"])
         self.assertEqual(result["other_contacts"], [])

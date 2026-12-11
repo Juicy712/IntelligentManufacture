@@ -1,0 +1,72 @@
+{
+  "checkpoint": "/Data/IntelligentManufacture/outputs/beer_station/v11_training/joint_paper_qip_y0pt/v11_dp/20261206203453/models/model_epoch_317.pth",
+  "device": "cuda",
+  "opener": "v11_concurrent",
+  "jitter_m": 0.012,
+  "horizon": 1500,
+  "settle_steps": 10,
+  "criteria": {
+    "success": "collision_free AND bin_success",
+    "bin": "released, no gripper contact, touching bin floor, bottle base and mouth inside, linear speed < 0.035 m/s for settle_steps",
+    "collision": "active MuJoCo contacts with distance <= 0 at physics substeps; exclude gripper/workpiece, opener/cap, opener reset and internal tool contacts",
+    "limitation": "collision-disabled geometry is not checked; opening and drainage are diagnostic only"
+  },
+  "requested_episodes": 1,
+  "completed": true,
+  "episodes": [
+    {
+      "seed": 113,
+      "initial_bottle_xyz": [
+        -0.0603061254492666,
+        -0.13837914520264588,
+        0.802
+      ],
+      "steps": 961,
+      "bin_success": true,
+      "bin_stable_steps": 10,
+      "collision_free": false,
+      "collisions": {
+        "collision_free": false,
+        "physics_samples": 24026,
+        "pairs": [
+          {
+            "geoms": [
+              "drain_y_-1",
+              "robot0_link7_collision"
+            ],
+            "first_step": 442,
+            "first_time_s": 22.059999999998652,
+            "contact_samples": 3929,
+            "max_penetration_m": 0.0007496729234224373
+          },
+          {
+            "geoms": [
+              "robot0_link6_collision",
+              "fixed_mount0_pedestal_col"
+            ],
+            "first_step": 856,
+            "first_time_s": 42.794000000006335,
+            "contact_samples": 34,
+            "max_penetration_m": 0.0011203923499975555
+          }
+        ]
+      },
+      "success": false,
+      "failed_reason": "robot_collision",
+      "fixture_loaded": true,
+      "opened": true,
+      "collected": 1.0,
+      "remaining": 0.0,
+      "spilled": 0.0,
+      "process_success": true,
+      "final_bottle_xyz": [
+        0.0760618386699137,
+        -0.13542827196058532,
+        0.8020376955857168
+      ]
+    }
+  ],
+  "successes": 0,
+  "bin_successes": 1,
+  "collision_free_episodes": 0
+}
